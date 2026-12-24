@@ -266,6 +266,89 @@
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
     .badge-suggest { background: linear-gradient(135deg, #EDE9FE, #DBEAFE); color: #3730A3; border-color: #C4B5FD; cursor: pointer; }
 
+    /* Ağırlık Takip Tablosu */
+    .weight-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .wkpi {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 12px;
+      padding: 8px 9px;
+      text-align: center;
+    }
+    .wkpi:nth-child(2) { border-top-color: #2563EB; }
+    .wkpi:nth-child(3) { border-top-color: #059669; }
+    .wkpi:nth-child(4) { border-top-color: #7C3AED; }
+    .wkpi-val { font-size: 15px; font-weight: 800; color: var(--navy-dark); line-height: 1.2; }
+    .wkpi-val.pos { color: #059669; }
+    .wkpi-val.neg { color: #E11D48; }
+    .wkpi-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+
+    .wt-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .wt-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+      font-size: 12.5px;
+    }
+    .wt-table thead th {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF4FA 100%);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    .wt-table tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      color: var(--text-soft);
+      vertical-align: middle;
+    }
+    .wt-table tbody tr:last-child td { border-bottom: none; }
+    .wt-table tbody tr:nth-child(even) { background: #FAFBFD; }
+    .wt-table tbody tr:hover { background: #F0F9FF; }
+    .wt-date { font-weight: 700; color: var(--navy-dark); white-space: nowrap; }
+    .wt-tpl-pill {
+      display: inline-flex; align-items: center;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .wt-best { font-weight: 800; color: var(--navy-dark); white-space: nowrap; }
+    .wt-sets { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
+    .wt-delta {
+      display: inline-flex; align-items: center;
+      padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; white-space: nowrap;
+    }
+    .wt-delta.up { background: #DCFCE7; color: #166534; }
+    .wt-delta.down { background: #FFE4E6; color: #9F1239; }
+    .wt-delta.flat { background: #F1F5F9; color: #64748B; }
+    .wt-pr-tag {
+      display: inline-block; margin-left: 5px;
+      padding: 1px 6px; border-radius: 999px;
+      background: #FEF3C7; color: #92400E;
+      border: 1px solid #FCD34D; font-size: 9.5px; font-weight: 800;
+      vertical-align: middle;
+    }
+    .ex-meta-pills {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px;
+    }
+
     .date-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 7px; align-items: center; }
     .date-step-btn { height: 46px; width: 44px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #F1F5F9; color: var(--navy); font-size: 20px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .date-picker-box { position: relative; height: 46px; border-radius: 12px; border: 1.5px solid #93C5FD; background: linear-gradient(135deg, #EFF6FF 0%, #F0FDFA 100%); display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; overflow: hidden; cursor: pointer; }
@@ -360,6 +443,52 @@
     .act-acc-body p { margin: 0 0 6px; }
     .act-acc-body p:last-child { margin-bottom: 0; }
 
+    /* Hareket Görseli (Açılır bölüm içinde ve Sözlükte) */
+    .act-img-wrap {
+      margin-top: 9px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .act-img-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .act-img-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .act-img-wrap img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #FFFFFF;
+      display: block;
+      margin: 0 auto;
+    }
+    .act-img-cap {
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .act-img-fallback {
+      padding: 12px 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #F1F5F9;
+      border-radius: 8px;
+      border: 1px dashed #CBD5E1;
+      text-align: center;
+    }
+    .glossary-thumb-wrap {
+      margin-top: 8px;
+    }
+
     .bottom-nav {
       position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
       width: 100%; max-width: 720px; height: calc(var(--nav-h) + env(safe-area-inset-bottom));
@@ -439,6 +568,9 @@
     .auth-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
     .auth-err { color: var(--danger); font-size: 12.5px; font-weight: 700; margin: 0 0 10px; }
 
+    @media (max-width: 440px) {
+      .weight-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 390px) {
       .timer-clock { font-size: 23px; }
       .date-picker-text { font-size: 13px; }
@@ -456,7 +588,7 @@
   </style>
 </head>
 <body>
-  <!-- 1. GİRİŞ EKRANI (Site açılmadan önce gösterilir) -->
+  <!-- 1. GİRİŞ EKRANI -->
   <div id="authGate" class="auth-gate">
     <div class="auth-card">
       <div class="auth-brand">
@@ -499,7 +631,7 @@
     </div>
   </div>
 
-  <!-- 2. ANA UYGULAMA (Giriş yapıldıktan sonra açılır) -->
+  <!-- 2. ANA UYGULAMA -->
   <div id="appShell" class="app-shell hidden">
     <header class="top-bar">
       <div class="brand">
@@ -727,9 +859,60 @@
       };
       const EXTRA_BLOCK_CLASSES = ['blk-a', 'blk-b', 'blk-c', 'blk-extra'];
 
+      const IMG_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+      const EXERCISE_IMAGES = {
+        1:  [IMG_BASE + 'Walking_Treadmill/0.jpg', IMG_BASE + 'Walking_Treadmill/1.jpg'],
+        2:  [IMG_BASE + 'Shoulder_Circles/0.jpg', IMG_BASE + 'Shoulder_Circles/1.jpg'],
+        23: [IMG_BASE + 'Dumbbell_Bench_Press/0.jpg', IMG_BASE + 'Dumbbell_Bench_Press/1.jpg'],
+        24: [IMG_BASE + 'Band_Pull_Apart/0.jpg', IMG_BASE + 'Band_Pull_Apart/1.jpg'],
+        25: [IMG_BASE + 'Worlds_Greatest_Stretch/0.jpg', IMG_BASE + 'Worlds_Greatest_Stretch/1.jpg'],
+
+        3:  [IMG_BASE + 'Dumbbell_Bench_Press/0.jpg', IMG_BASE + 'Dumbbell_Bench_Press/1.jpg'],
+        9:  [IMG_BASE + 'Incline_Dumbbell_Press/0.jpg', IMG_BASE + 'Incline_Dumbbell_Press/1.jpg'],
+        26: [IMG_BASE + 'Barbell_Bench_Press_-_Medium_Grip/0.jpg', IMG_BASE + 'Barbell_Bench_Press_-_Medium_Grip/1.jpg'],
+        27: [IMG_BASE + 'Machine_Bench_Press/0.jpg', IMG_BASE + 'Machine_Bench_Press/1.jpg'],
+        28: [IMG_BASE + 'Cable_Crossover/0.jpg', IMG_BASE + 'Cable_Crossover/1.jpg'],
+        29: [IMG_BASE + 'Pushups/0.jpg', IMG_BASE + 'Pushups/1.jpg'],
+
+        4:  [IMG_BASE + 'Seated_Cable_Rows/0.jpg', IMG_BASE + 'Seated_Cable_Rows/1.jpg'],
+        10: [IMG_BASE + 'Wide-Grip_Lat_Pulldown/0.jpg', IMG_BASE + 'Wide-Grip_Lat_Pulldown/1.jpg'],
+        30: [IMG_BASE + 'One-Arm_Dumbbell_Row/0.jpg', IMG_BASE + 'One-Arm_Dumbbell_Row/1.jpg'],
+        31: [IMG_BASE + 'Dumbbell_Incline_Row/0.jpg', IMG_BASE + 'Dumbbell_Incline_Row/1.jpg'],
+        32: [IMG_BASE + 'Pullups/0.jpg', IMG_BASE + 'Pullups/1.jpg'],
+
+        5:  [IMG_BASE + 'Leg_Press/0.jpg', IMG_BASE + 'Leg_Press/1.jpg'],
+        11: [IMG_BASE + 'Romanian_Deadlift_With_Dumbbells/0.jpg', IMG_BASE + 'Romanian_Deadlift_With_Dumbbells/1.jpg'],
+        33: [IMG_BASE + 'Goblet_Squat/0.jpg', IMG_BASE + 'Goblet_Squat/1.jpg'],
+        34: [IMG_BASE + 'Leg_Extensions/0.jpg', IMG_BASE + 'Leg_Extensions/1.jpg'],
+        35: [IMG_BASE + 'Lying_Leg_Curls/0.jpg', IMG_BASE + 'Lying_Leg_Curls/1.jpg'],
+        36: [IMG_BASE + 'Split_Squat_with_Dumbbells/0.jpg', IMG_BASE + 'Split_Squat_with_Dumbbells/1.jpg'],
+
+        6:  [IMG_BASE + 'Side_Lateral_Raise/0.jpg', IMG_BASE + 'Side_Lateral_Raise/1.jpg'],
+        12: [IMG_BASE + 'Reverse_Machine_Flyes/0.jpg', IMG_BASE + 'Reverse_Machine_Flyes/1.jpg'],
+        37: [IMG_BASE + 'Seated_Dumbbell_Press/0.jpg', IMG_BASE + 'Seated_Dumbbell_Press/1.jpg'],
+        38: [IMG_BASE + 'Face_Pull/0.jpg', IMG_BASE + 'Face_Pull/1.jpg'],
+
+        7:  [IMG_BASE + 'Seated_Dumbbell_Curl/0.jpg', IMG_BASE + 'Seated_Dumbbell_Curl/1.jpg'],
+        39: [IMG_BASE + 'Hammer_Curls/0.jpg', IMG_BASE + 'Hammer_Curls/1.jpg'],
+        40: [IMG_BASE + 'Cable_Hammer_Curls_-_Rope_Attachment/0.jpg', IMG_BASE + 'Cable_Hammer_Curls_-_Rope_Attachment/1.jpg'],
+
+        13: [IMG_BASE + 'Dumbbell_One-Arm_Triceps_Extension/0.jpg', IMG_BASE + 'Dumbbell_One-Arm_Triceps_Extension/1.jpg'],
+        41: [IMG_BASE + 'Triceps_Pushdown_-_Rope_Attachment/0.jpg', IMG_BASE + 'Triceps_Pushdown_-_Rope_Attachment/1.jpg'],
+        42: [IMG_BASE + 'Bench_Dips/0.jpg', IMG_BASE + 'Bench_Dips/1.jpg'],
+
+        8:  [IMG_BASE + 'Crunches/0.jpg', IMG_BASE + 'Crunches/1.jpg'],
+        14: [IMG_BASE + 'Hanging_Leg_Raise/0.jpg', IMG_BASE + 'Hanging_Leg_Raise/1.jpg'],
+        21: [IMG_BASE + 'Plank/0.jpg'],
+        43: [IMG_BASE + 'Cable_Crunch/0.jpg', IMG_BASE + 'Cable_Crunch/1.jpg'],
+        44: [IMG_BASE + 'Dead_Bug/0.jpg', IMG_BASE + 'Dead_Bug/1.jpg'],
+
+        22: [],
+        45: []
+      };
+
       const BUILTIN_TEMPLATES = [
         {
-          id: 'alt-1', name: 'Full Body Alt. 1', shortLabel: 'Alt. 1', color: '#2563EB', targetMin: 35, poolTarget: '20–30 dk',
+          id: 'alt-1', name: 'Program 1', shortLabel: 'Program 1', color: '#2563EB', targetMin: 35, poolTarget: '20–30 dk',
           focus: 'Düz Bench, Sırt, Leg Press, Yan Omuz, Biceps, Karın, Havuz',
           blocks: [
             { id: 'warmup', title: 'Isınma Bloğu', sub: 'Genel ısınma + mobilite + tek hafif set', kind: 'warmup', theme: 'warmup', items: [
@@ -755,7 +938,7 @@
           ]
         },
         {
-          id: 'alt-2', name: 'Full Body Alt. 2', shortLabel: 'Alt. 2', color: '#059669', targetMin: 35, poolTarget: '20–30 dk',
+          id: 'alt-2', name: 'Program 2', shortLabel: 'Program 2', color: '#059669', targetMin: 35, poolTarget: '20–30 dk',
           focus: 'Üst Göğüs, Lat Pulldown, RDL, Arka Omuz, Triceps, Alt Karın, Havuz',
           blocks: [
             { id: 'warmup', title: 'Isınma Bloğu', sub: 'Genel ısınma + mobilite + tek hafif set', kind: 'warmup', theme: 'warmup', items: [
@@ -784,63 +967,62 @@
 
       let PROGRAM_TEMPLATES = [...BUILTIN_TEMPLATES];
 
-      /* Genişletilmiş Hareket Kütüphanesi */
       const GLOSSARY = [
         // Isınma
-        { id: 1, tr: 'Hafif Kardiyo (Koşu Bandı / Eliptik)', en: 'Light Cardio Warm-Up', cat: 'Isınma', equip: 'Koşu Bandı / Eliptik', defaultKind: 'simple', defaultSets: 0, defaultTarget: '5 dk', defaultNote: 'Hafif terleme başlaması yeterli; kendini yorma.', steps: '5 dk konuşabileceğin tempoda yürü veya pedal çevir.', mistake: 'Isınmayı hızlı koşu gibi yapmak.', alt: 'Sabit Bisiklet (5 dk)', tpl: 'Alt. 1 / 2' },
-        { id: 2, tr: 'Eklem Mobilitesi (Omuz & Kalça)', en: 'Joint Mobility Circles', cat: 'Isınma', equip: 'Vücut Ağırlığı', defaultKind: 'simple', defaultSets: 0, defaultTarget: '2 dk', defaultNote: 'Eklemleri zorlamadan akıcı uygula.', steps: 'Boyun, omuz, dirsek, bilek ve kalça ile yavaş 8–10 tam daire.', mistake: 'Hızlı sallama.', alt: 'Band Pull-Apart', tpl: 'Alt. 1 / 2' },
-        { id: 23, tr: 'Spesifik Isınma Seti (İlk Ana Hareket)', en: 'Specific Warm-Up Set', cat: 'Isınma', equip: 'İlk Ana Hareket Ekipmanı', defaultKind: 'warmup_set', defaultSets: 1, defaultTarget: '10–12', defaultNote: 'Çalışma ağırlığının ~%50\'siyle tek hafif set.', steps: 'Akıcı ve kontrollü 10–12 tekrar.', mistake: 'Tükenişe zorlamak.', alt: 'Hareket provası', tpl: 'Alt. 1 / 2' },
+        { id: 1, tr: 'Hafif Kardiyo (Koşu Bandı / Eliptik)', en: 'Light Cardio Warm-Up', cat: 'Isınma', equip: 'Koşu Bandı / Eliptik', defaultKind: 'simple', defaultSets: 0, defaultTarget: '5 dk', defaultNote: 'Hafif terleme başlaması yeterli; kendini yorma.', steps: '5 dk konuşabileceğin tempoda yürü veya pedal çevir.', mistake: 'Isınmayı hızlı koşu gibi yapmak.', alt: 'Sabit Bisiklet (5 dk)', tpl: 'Program 1 / 2' },
+        { id: 2, tr: 'Eklem Mobilitesi (Omuz & Kalça)', en: 'Joint Mobility Circles', cat: 'Isınma', equip: 'Vücut Ağırlığı', defaultKind: 'simple', defaultSets: 0, defaultTarget: '2 dk', defaultNote: 'Eklemleri zorlamadan akıcı uygula.', steps: 'Boyun, omuz, dirsek, bilek ve kalça ile yavaş 8–10 tam daire.', mistake: 'Hızlı sallama.', alt: 'Band Pull-Apart', tpl: 'Program 1 / 2' },
+        { id: 23, tr: 'Spesifik Isınma Seti (İlk Ana Hareket)', en: 'Specific Warm-Up Set', cat: 'Isınma', equip: 'İlk Ana Hareket Ekipmanı', defaultKind: 'warmup_set', defaultSets: 1, defaultTarget: '10–12', defaultNote: 'Çalışma ağırlığının ~%50\'siyle tek hafif set.', steps: 'Akıcı ve kontrollü 10–12 tekrar.', mistake: 'Tükenişe zorlamak.', alt: 'Hareket provası', tpl: 'Program 1 / 2' },
         { id: 24, tr: 'Band Pull-Apart (Direnç Lastiği Çekiş)', en: 'Band Pull-Apart', cat: 'Isınma', equip: 'Direnç Lastiği', defaultKind: 'simple', defaultSets: 0, defaultTarget: '15–20 tekrar', defaultNote: 'Kürek kemiklerini ısıtır ve omuz duruşunu açar.', steps: 'Lastiği omuz hizasında tutup kolları düz şekilde yana aç.', mistake: 'Belden geriye eğilmek.', alt: 'Face Pull (Hafif)', tpl: 'Kütüphane' },
         { id: 25, tr: 'World\'s Greatest Stretch', en: 'Dynamic Hip & Thoracic Stretch', cat: 'Isınma', equip: 'Mat', defaultKind: 'simple', defaultSets: 0, defaultTarget: 'Her taraf 5 tekrar', defaultNote: 'Kalça ve göğüs kafesi esnekliğini açar.', steps: 'Geniş hamle pozisyonunda dirseği yere yaklaştır, sonra kolu tavana aç.', mistake: 'Acele ederek nefes tutmak.', alt: 'Cat-Cow Esneme', tpl: 'Kütüphane' },
 
         // Göğüs
-        { id: 3, tr: 'Düz Sehpa Dambıl İtiş', en: 'Flat Dumbbell Bench Press', cat: 'Göğüs', equip: 'Düz Bench + Dambıl', defaultKind: 'weight', defaultSets: 4, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: '1–2 tekrar cepte bırak (RIR 1–2).', steps: 'Kürek kemikleri sabit, dirsekler ~45° kontrollü indir, yukarı it.', mistake: 'Dirsekleri 90° açmak.', alt: 'Barbell Bench Press', tpl: 'Alt. 1' },
-        { id: 9, tr: '30° Eğimli Sehpa Dambıl İtiş', en: 'Incline Dumbbell Press (30°)', cat: 'Göğüs', equip: 'Eğimli Bench + Dambıl', defaultKind: 'weight', defaultSets: 4, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: '30° açı yükü göğse taşır.', steps: 'Üst göğüs hizasından yukarı it.', mistake: 'Sehpayı çok dik yapmak.', alt: 'Incline Chest Press', tpl: 'Alt. 2' },
+        { id: 3, tr: 'Düz Sehpa Dambıl İtiş', en: 'Flat Dumbbell Bench Press', cat: 'Göğüs', equip: 'Düz Bench + Dambıl', defaultKind: 'weight', defaultSets: 4, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: '1–2 tekrar cepte bırak (RIR 1–2).', steps: 'Kürek kemikleri sabit, dirsekler ~45° kontrollü indir, yukarı it.', mistake: 'Dirsekleri 90° açmak.', alt: 'Barbell Bench Press', tpl: 'Program 1' },
+        { id: 9, tr: '30° Eğimli Sehpa Dambıl İtiş', en: 'Incline Dumbbell Press (30°)', cat: 'Göğüs', equip: 'Eğimli Bench + Dambıl', defaultKind: 'weight', defaultSets: 4, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: '30° açı yükü göğse taşır.', steps: 'Üst göğüs hizasından yukarı it.', mistake: 'Sehpayı çok dik yapmak.', alt: 'Incline Chest Press', tpl: 'Program 2' },
         { id: 26, tr: 'Barbell Bench Press', en: 'Flat Barbell Bench Press', cat: 'Göğüs', equip: 'Bar + Bench', defaultKind: 'weight', defaultSets: 4, defaultTarget: '6–8', defaultMaxReps: 8, defaultNote: 'Ayaklar yere sağlam bassın.', steps: 'Barı orta göğüs hizasına kontrollü indirip yukarı it.', mistake: 'Barı göğüsten sektirmek.', alt: 'Chest Press Machine', tpl: 'Kütüphane' },
         { id: 27, tr: 'Machine Chest Press (Makine Göğüs İtiş)', en: 'Seated Chest Press Machine', cat: 'Göğüs', equip: 'Göğüs Pres Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Güvenli ve dengeli göğüs izolasyonu.', steps: 'Koltuk ayarını göğüs hizasına getirip kolları düz it.', mistake: 'Omuzları öne yuvarlamak.', alt: 'Flat DB Bench Press', tpl: 'Kütüphane' },
         { id: 28, tr: 'Cable Crossover (Kablo Göğüs Sıkıştırma)', en: 'Standing Cable Fly', cat: 'Göğüs', equip: 'Kablo Makine', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Tepede 1 saniye göğsü sık.', steps: 'Dirsekler hafif bükülü, kolları göğüs önünde yay çizerek birleştir.', mistake: 'Çok ağır takıp itişe çevirmek.', alt: 'Pec Deck Fly', tpl: 'Kütüphane' },
         { id: 29, tr: 'Şınav (Push-Up)', en: 'Push-Up', cat: 'Göğüs', equip: 'Vücut Ağırlığı', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–20', defaultMaxReps: 20, defaultNote: 'Gövde düz bir çizgi halinde kalmalı.', steps: 'Eller omuz genişliğinde, göğsü yere yaklaştırıp güçlü it.', mistake: 'Beli aşağı düşürmek.', alt: 'Diz Üstü Şınav', tpl: 'Kütüphane' },
 
         // Sırt
-        { id: 4, tr: 'Oturarak Kablo Çekiş', en: 'Seated Cable Row', cat: 'Sırt', equip: 'Kablo Makine', defaultKind: 'weight', defaultSets: 4, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Belden sallanma.', steps: 'Göğüs dik, alt karına çek, kürek kemiklerini 1 sn sık.', mistake: 'Belden sallanmak.', alt: 'Chest-Supported Row', tpl: 'Alt. 1' },
-        { id: 10, tr: 'Lat Pulldown', en: 'Lat Pulldown', cat: 'Sırt', equip: 'Lat Pulldown Makinesi', defaultKind: 'weight', defaultSets: 4, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: '1–2 tekrar bırak.', steps: 'Barı üst göğse çek.', mistake: 'Boyun arkasına çekmek.', alt: 'Assisted Pull-Up', tpl: 'Alt. 2' },
+        { id: 4, tr: 'Oturarak Kablo Çekiş', en: 'Seated Cable Row', cat: 'Sırt', equip: 'Kablo Makine', defaultKind: 'weight', defaultSets: 4, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Belden sallanma.', steps: 'Göğüs dik, alt karına çek, kürek kemiklerini 1 sn sık.', mistake: 'Belden sallanmak.', alt: 'Chest-Supported Row', tpl: 'Program 1' },
+        { id: 10, tr: 'Lat Pulldown', en: 'Lat Pulldown', cat: 'Sırt', equip: 'Lat Pulldown Makinesi', defaultKind: 'weight', defaultSets: 4, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: '1–2 tekrar bırak.', steps: 'Barı üst göğse çek.', mistake: 'Boyun arkasına çekmek.', alt: 'Assisted Pull-Up', tpl: 'Program 2' },
         { id: 30, tr: 'One-Arm Dumbbell Row (Tek Kol Sırt Çekiş)', en: 'Single-Arm DB Row', cat: 'Sırt', equip: 'Dambıl + Bench', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Her iki kol eşit tekrar yapmalı.', steps: 'Bir el ve diz benchte, dambılı kalça hizasına doğru çek.', mistake: 'Gövdeyi aşırı döndürmek.', alt: 'Seated Cable Row', tpl: 'Kütüphane' },
         { id: 31, tr: 'Chest-Supported T-Bar / DB Row', en: 'Chest-Supported Row', cat: 'Sırt', equip: 'Eğimli Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Beli tamamen korur.', steps: 'Göğsünü eğimli bench\'e yaslayıp dirsekleri geriye çek.', mistake: 'Başını geriye atıp boynu kasmak.', alt: 'Machine Row', tpl: 'Kütüphane' },
         { id: 32, tr: 'Barfiks / Destekli Barfiks (Pull-Up)', en: 'Assisted Pull-Up', cat: 'Sırt', equip: 'Barfiks / Destekli Makine', defaultKind: 'weight', defaultSets: 3, defaultTarget: '6–10', defaultMaxReps: 10, defaultNote: 'İniş fazı yavaş ve tam kontrollü olsun.', steps: 'Çeneyi bar hizasına çek, omuzları aşağı bastır.', mistake: 'Yarım tekrar yapmak.', alt: 'Lat Pulldown', tpl: 'Kütüphane' },
 
         // Üst Bacak
-        { id: 5, tr: 'Leg Press (Ayaklar Orta-Üst)', en: 'Leg Press', cat: 'Üst Bacak', equip: 'Leg Press Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Üst ayak yerleşimi diz yükünü azaltır.', steps: 'Dizleri kilitlemeden topuktan it.', mistake: 'En üstte diz kilitlemek.', alt: 'Hack Squat', tpl: 'Alt. 1' },
-        { id: 11, tr: 'Dambıl Romanian Deadlift', en: 'Dumbbell Romanian Deadlift', cat: 'Üst Bacak', equip: 'Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: 'Belini yuvarlama.', steps: 'Kalçayı geriye iterek indir, doğrul.', mistake: 'Sırtı kambur yapmak.', alt: 'Barbell RDL', tpl: 'Alt. 2' },
+        { id: 5, tr: 'Leg Press (Ayaklar Orta-Üst)', en: 'Leg Press', cat: 'Üst Bacak', equip: 'Leg Press Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Üst ayak yerleşimi diz yükünü azaltır.', steps: 'Dizleri kilitlemeden topuktan it.', mistake: 'En üstte diz kilitlemek.', alt: 'Hack Squat', tpl: 'Program 1' },
+        { id: 11, tr: 'Dambıl Romanian Deadlift', en: 'Dumbbell Romanian Deadlift', cat: 'Üst Bacak', equip: 'Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: 'Belini yuvarlama.', steps: 'Kalçayı geriye iterek indir, doğrul.', mistake: 'Sırtı kambur yapmak.', alt: 'Barbell RDL', tpl: 'Program 2' },
         { id: 33, tr: 'Goblet Squat', en: 'Dumbbell Goblet Squat', cat: 'Üst Bacak', equip: 'Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Gövde dik, dizler ayak ucu yönünde.', steps: 'Dambılı göğüste tutup kalçayı kontrollü indir ve kalk.', mistake: 'Topukların yerden kalkması.', alt: 'Leg Press', tpl: 'Kütüphane' },
         { id: 34, tr: 'Leg Extension (Ön Bacak Açma)', en: 'Seated Leg Extension', cat: 'Üst Bacak', equip: 'Leg Extension Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Tepede 1 sn quadriceps sık.', steps: 'Bilek pedini kontrollü yukarı kaldırıp yavaş indir.', mistake: 'Ağırlığı savurmak.', alt: 'Step-Up', tpl: 'Kütüphane' },
         { id: 35, tr: 'Leg Curl (Arka Bacak Bükme)', en: 'Lying / Seated Leg Curl', cat: 'Üst Bacak', equip: 'Leg Curl Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Hamstring izolasyonu için çok verimli.', steps: 'Topukları kalçaya doğru çekip kontrollü bırak.', mistake: 'Kalçayı sehpadan kaldırmak.', alt: 'DB RDL', tpl: 'Kütüphane' },
         { id: 36, tr: 'Bulgarian Split Squat', en: 'DB Bulgarian Split Squat', cat: 'Üst Bacak', equip: 'Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: 'Bacak dengesi ve kalça gücü.', steps: 'Arka ayak benchte, ön diz kontrollü bükülerek inip kalk.', mistake: 'Ön dizin içe çökmesi.', alt: 'Walking Lunge', tpl: 'Kütüphane' },
 
         // Omuz
-        { id: 6, tr: 'Yana Omuz Açış', en: 'Dumbbell Lateral Raise', cat: 'Omuz', equip: 'Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Ağırlığı savurma.', steps: 'Omuz hizasına kaldır, 2 sn indir.', mistake: 'Omuzları kulaklara çekmek.', alt: 'Cable Lateral Raise', tpl: 'Alt. 1' },
-        { id: 12, tr: 'Makine Arka Omuz Açış', en: 'Reverse Pec Deck', cat: 'Omuz', equip: 'Pec Deck Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Kulaç açıklığını destekler.', steps: 'Kolları yana-geriye açıp sık.', mistake: 'Trapeze yük vermek.', alt: 'Face Pull', tpl: 'Alt. 2' },
+        { id: 6, tr: 'Yana Omuz Açış', en: 'Dumbbell Lateral Raise', cat: 'Omuz', equip: 'Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Ağırlığı savurma.', steps: 'Omuz hizasına kaldır, 2 sn indir.', mistake: 'Omuzları kulaklara çekmek.', alt: 'Cable Lateral Raise', tpl: 'Program 1' },
+        { id: 12, tr: 'Makine Arka Omuz Açış', en: 'Reverse Pec Deck', cat: 'Omuz', equip: 'Pec Deck Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Kulaç açıklığını destekler.', steps: 'Kolları yana-geriye açıp sık.', mistake: 'Trapeze yük vermek.', alt: 'Face Pull', tpl: 'Program 2' },
         { id: 37, tr: 'Oturarak Dambıl Omuz İtiş', en: 'Seated Dumbbell Shoulder Press', cat: 'Omuz', equip: 'Dik Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–10', defaultMaxReps: 10, defaultNote: 'Bel boşluğunu aşırı artırma.', steps: 'Dambılları kulak hizasından yukarı düz it.', mistake: 'Sırtı geriye yaslayıp göğüs itişine çevirmek.', alt: 'Machine Shoulder Press', tpl: 'Kütüphane' },
         { id: 38, tr: 'Face Pull (Halat Yüz Çekişi)', en: 'Cable Rope Face Pull', cat: 'Omuz', equip: 'Kablo + Halat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '15–20', defaultMaxReps: 20, defaultNote: 'Omuz sağlığı ve yüzme için harika.', steps: 'Halatı alın hizasına çekip dirsekleri dışa ve geriye aç.', mistake: 'Gövdeden geriye sallanmak.', alt: 'Reverse Pec Deck', tpl: 'Kütüphane' },
 
         // Biceps
-        { id: 7, tr: 'Dambıl Curl (Bench Destekli)', en: 'Seated Dumbbell Bicep Curl', cat: 'Biceps', equip: 'Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'İniş fazı 2 sn sürsün.', steps: 'Dirsekler sabit, avuçları tavana döndürüp indir.', mistake: 'İvme almak.', alt: 'EZ-Bar Curl', tpl: 'Alt. 1' },
+        { id: 7, tr: 'Dambıl Curl (Bench Destekli)', en: 'Seated Dumbbell Bicep Curl', cat: 'Biceps', equip: 'Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'İniş fazı 2 sn sürsün.', steps: 'Dirsekler sabit, avuçları tavana döndürüp indir.', mistake: 'İvme almak.', alt: 'EZ-Bar Curl', tpl: 'Program 1' },
         { id: 39, tr: 'Hammer Curl (Çekiç Tutuş Curl)', en: 'Dumbbell Hammer Curl', cat: 'Biceps', equip: 'Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Ön kol ve kol kalınlığına destek verir.', steps: 'Avuçlar birbirine bakacak şekilde kontrollü kaldır.', mistake: 'Omuzdan sallanmak.', alt: 'Rope Cable Curl', tpl: 'Kütüphane' },
         { id: 40, tr: 'Cable Curl (Kablo Biceps)', en: 'Straight Bar / Rope Cable Curl', cat: 'Biceps', equip: 'Kablo Makine', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Tüm hareket boyunca sabit gerilim.', steps: 'Dirsekler gövdeye yakın, yukarı çek ve yavaş bırak.', mistake: 'Dirsekleri öne kaydırmak.', alt: 'EZ-Bar Curl', tpl: 'Kütüphane' },
 
         // Triceps
-        { id: 13, tr: 'Baş Üstü Arka Kol Açış', en: 'Overhead DB Triceps Extension', cat: 'Triceps', equip: 'Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Dirsekte ağrı olursa kablo kullan.', steps: 'Ense arkasına indirip yukarı it.', mistake: 'Dirsekleri yana açmak.', alt: 'Cable Overhead Extension', tpl: 'Alt. 2' },
+        { id: 13, tr: 'Baş Üstü Arka Kol Açış', en: 'Overhead DB Triceps Extension', cat: 'Triceps', equip: 'Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Dirsekte ağrı olursa kablo kullan.', steps: 'Ense arkasına indirip yukarı it.', mistake: 'Dirsekleri yana açmak.', alt: 'Cable Overhead Extension', tpl: 'Program 2' },
         { id: 41, tr: 'Triceps Rope Pushdown', en: 'Cable Rope Pushdown', cat: 'Triceps', equip: 'Kablo + Halat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'En altta halatı hafifçe yana aç.', steps: 'Dirsekleri sabit tutup kolları aşağı tamamen düzleştir.', mistake: 'Omuzları öne düşürmek.', alt: 'Straight Bar Pushdown', tpl: 'Kütüphane' },
         { id: 42, tr: 'Bench Dips / Paralel Dips', en: 'Triceps Dips', cat: 'Triceps', equip: 'Bench / Paralel Bar', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–12', defaultMaxReps: 12, defaultNote: 'Omuzda rahatsızlık varsa Pushdown seç.', steps: 'Dirsekleri geriye kırarak in ve güçlü it.', mistake: 'Çok derine inip omuzu zorlamak.', alt: 'Rope Pushdown', tpl: 'Kütüphane' },
 
         // Karın / Core
-        { id: 8, tr: 'Ağırlıklı Mekik', en: 'Dumbbell Crunch', cat: 'Karın / Core', equip: 'Mat / Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Boyundan çekme.', steps: 'Kürek kemiklerini kaldır, 1 sn sık.', mistake: 'Tam oturmaya kalkmak.', alt: 'Cable Crunch', tpl: 'Alt. 1' },
-        { id: 14, tr: 'Bacak Kaldırma', en: 'Hanging / Lying Leg Raise', cat: 'Karın / Core', equip: 'Barfiks Barı / Mat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Bel boşluğunu mindere bastır.', steps: 'Sallanmadan bacakları kaldır.', mistake: 'Momentum kullanmak.', alt: 'Reverse Crunch', tpl: 'Alt. 2' },
+        { id: 8, tr: 'Ağırlıklı Mekik', en: 'Dumbbell Crunch', cat: 'Karın / Core', equip: 'Mat / Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Boyundan çekme.', steps: 'Kürek kemiklerini kaldır, 1 sn sık.', mistake: 'Tam oturmaya kalkmak.', alt: 'Cable Crunch', tpl: 'Program 1' },
+        { id: 14, tr: 'Bacak Kaldırma', en: 'Hanging / Lying Leg Raise', cat: 'Karın / Core', equip: 'Barfiks Barı / Mat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Bel boşluğunu mindere bastır.', steps: 'Sallanmadan bacakları kaldır.', mistake: 'Momentum kullanmak.', alt: 'Reverse Crunch', tpl: 'Program 2' },
         { id: 21, tr: 'Plank', en: 'Forearm Plank', cat: 'Karın / Core', equip: 'Mat / Vücut Ağırlığı', defaultKind: 'plank', defaultSets: 3, defaultTarget: '35–45 sn', defaultMaxSec: 45, defaultNote: 'Kalça düşerse seti temiz bitir.', steps: 'Gövde düz çizgi, sakin nefes.', mistake: 'Beli çökertmek.', alt: 'Dead Bug', tpl: 'Kütüphane' },
         { id: 43, tr: 'Cable Crunch (Diz Üstü Kablo Mekik)', en: 'Kneeling Cable Crunch', cat: 'Karın / Core', equip: 'Kablo + Halat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Progresif ağırlık artışı için en iyi karın hareketi.', steps: 'Kalça sabit, kaburgaları kalçaya doğru kıvır.', mistake: 'Kalçayı geriye oturtarak çekmek.', alt: 'DB Crunch', tpl: 'Kütüphane' },
         { id: 44, tr: 'Dead Bug', en: 'Dead Bug Core Stability', cat: 'Karın / Core', equip: 'Mat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12 (çift)', defaultMaxReps: 12, defaultNote: 'Bel boşluğu yerden hiç kalkmasın.', steps: 'Sırtüstü çapraz kol ve bacağı kontrollü uzatıp geri getir.', mistake: 'Hızlı yapıp beli kaldırmak.', alt: 'Plank', tpl: 'Kütüphane' },
 
         // Havuz
-        { id: 22, tr: 'Antrenman Sonrası Yüzme', en: 'Post-Workout Swimming', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '20–30 dk', defaultNote: 'Rahat nefesli tempo.', steps: '20–30 dk orta-hafif tempo yüz.', mistake: 'Yüksek sprint atmak.', alt: 'Hafif yürüyüş', tpl: 'Alt. 1 / 2' },
+        { id: 22, tr: 'Antrenman Sonrası Yüzme', en: 'Post-Workout Swimming', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '20–30 dk', defaultNote: 'Rahat nefesli tempo.', steps: '20–30 dk orta-hafif tempo yüz.', mistake: 'Yüksek sprint atmak.', alt: 'Hafif yürüyüş', tpl: 'Program 1 / 2' },
         { id: 45, tr: 'Aralıklı Serbest Yüzme (Hafif-Orta)', en: 'Interval Freestyle Swim', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '15–25 dk', defaultNote: 'Her 2 tur sonunda 20 sn rahat nefeslen.', steps: 'Ritmik kulaçlarla sabit hızda turlar at.', mistake: 'Nefes nefese kalmak.', alt: 'Sırtüstü Yüzme', tpl: 'Kütüphane' }
       ];
 
@@ -849,9 +1031,67 @@
       const TR_DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
       const TR_DAYS_SHORT = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
 
-      function syncAllTemplates() { PROGRAM_TEMPLATES = BUILTIN_TEMPLATES.concat((state && Array.isArray(state.customTemplates)) ? state.customTemplates : []); }
+      function syncAllTemplates() {
+        const merged = new Map();
+        BUILTIN_TEMPLATES.forEach(t => merged.set(t.id, t));
+        const customList = (state && Array.isArray(state.customTemplates)) ? state.customTemplates : [];
+        customList.forEach(ct => {
+          if (!ct || !ct.id) return;
+          if (ct.deleted) merged.delete(ct.id);
+          else merged.set(ct.id, ct);
+        });
+        PROGRAM_TEMPLATES = Array.from(merged.values());
+      }
       function getFullGlossary() { return GLOSSARY.concat((state && Array.isArray(state.customGlossary)) ? state.customGlossary : []); }
       function findGlossaryEntry(gid) { return getFullGlossary().find(x => String(x.id) === String(gid)) || null; }
+
+      /* ---- HAREKET BAZLI ORTAK TAKİP ANAHTARI (Firestore altyapısını değiştirmez) ---- */
+      function normalizeExName(name) {
+        return String(name || '')
+          .toLocaleLowerCase('tr')
+          .replace(/\(.*?\)/g, '')
+          .replace(/[^a-z0-9çğıöşü]+/g, ' ')
+          .trim();
+      }
+      function getExerciseTrackKey(itemOrEntry) {
+        if (!itemOrEntry) return '';
+        const gid = itemOrEntry.gid !== undefined && itemOrEntry.gid !== null && itemOrEntry.gid !== ''
+          ? itemOrEntry.gid
+          : (itemOrEntry.tr !== undefined ? itemOrEntry.id : null);
+        if (gid !== null && gid !== undefined && gid !== '') return `gid:${String(gid)}`;
+        const norm = normalizeExName(itemOrEntry.name || itemOrEntry.tr || '');
+        if (norm) return `name:${norm}`;
+        return itemOrEntry.id ? `id:${String(itemOrEntry.id)}` : '';
+      }
+      function resolveTrackKeyForItemId(itemId) {
+        const meta = findExerciseMeta(itemId);
+        if (meta && meta.item) return getExerciseTrackKey(meta.item);
+        return `id:${String(itemId)}`;
+      }
+      function getExerciseImages(itemOrGlossary) {
+        if (!itemOrGlossary) return [];
+        if (Array.isArray(itemOrGlossary.images) && itemOrGlossary.images.length) return itemOrGlossary.images;
+        if (typeof itemOrGlossary.imageUrl === 'string' && itemOrGlossary.imageUrl.trim()) return [itemOrGlossary.imageUrl.trim()];
+        const gid = itemOrGlossary.gid !== undefined ? itemOrGlossary.gid : itemOrGlossary.id;
+        if (gid !== undefined && Array.isArray(EXERCISE_IMAGES[gid])) return EXERCISE_IMAGES[gid];
+        const g = findGlossaryEntry(gid);
+        if (g && typeof g.imageUrl === 'string' && g.imageUrl.trim()) return [g.imageUrl.trim()];
+        return [];
+      }
+
+      function renderExerciseImageMarkup(itemOrGlossary, altName) {
+        const imgs = getExerciseImages(itemOrGlossary).filter(Boolean);
+        if (!imgs.length) return '';
+        const singleCls = imgs.length === 1 ? ' single' : '';
+        return `
+          <div class="act-img-wrap">
+            <div class="act-img-grid${singleCls}">
+              ${imgs.map((url, idx) => `<img src="${esc(url)}" alt="${esc(altName || 'Hareket görseli')} (${idx + 1})" loading="lazy" referrerpolicy="no-referrer" onerror="this.dataset.err='1'; this.style.display='none'; if (this.closest('.act-img-grid') && !this.closest('.act-img-grid').querySelector('img:not([data-err])')) { const wrap = this.closest('.act-img-wrap'); if (wrap) wrap.innerHTML = '<div class=\\'act-img-fallback\\'>Görsel yüklenemedi. İstersen kendi görsel dosyanı GitHub\\'a ekleyip linki güncelleyebilirsin.</div>'; }" />`).join('')}
+            </div>
+            <div class="act-img-cap">${imgs.length > 1 ? 'Başlangıç ve bitiş formu' : 'Hareket formu'}</div>
+          </div>`;
+      }
+
       function isCustomTemplateId(id) { return !BUILTIN_TEMPLATES.some(t => t.id === id); }
       function getTpl(id) { return PROGRAM_TEMPLATES.find(t => t.id === id) || PROGRAM_TEMPLATES[0]; }
       function getTplColor(id) { const idx = PROGRAM_TEMPLATES.findIndex(t => t.id === id); return (idx >= 0 && PROGRAM_TEMPLATES[idx].color) || TEMPLATE_COLOR_PALETTE[Math.max(0, idx) % TEMPLATE_COLOR_PALETTE.length]; }
@@ -884,13 +1124,36 @@
         const cats = getBlockAllowedCats(blk);
         return cats.length <= 2 ? `＋ Aktivite Ekle (${cats.join(' / ')})` : `＋ Aktivite Ekle (${cats.length} grup)`;
       }
+
+      /* Programlardan bağımsız, benzersiz hareket listesi döndürür */
       function getAllTrackableExercises() {
-        const list = [];
+        const map = new Map();
         PROGRAM_TEMPLATES.forEach(t => getTplItems(t).forEach(it => {
-          if (it.kind === 'weight' || it.kind === 'plank') list.push({ id: it.id, tplId: t.id, tplShort: t.shortLabel, name: it.name, kind: it.kind, unit: it.kind === 'plank' ? 'sn' : 'kg', isPlank: it.kind === 'plank' });
+          if (it.kind !== 'weight' && it.kind !== 'plank') return;
+          const key = getExerciseTrackKey(it);
+          const g = it.gid !== undefined ? findGlossaryEntry(it.gid) : null;
+          if (!map.has(key)) {
+            map.set(key, {
+              key,
+              id: it.id,
+              gid: it.gid ?? null,
+              name: g ? g.tr : it.name,
+              cat: it.cat || (g && g.cat) || 'Genel',
+              kind: it.kind,
+              unit: it.kind === 'plank' ? 'sn' : 'kg',
+              isPlank: it.kind === 'plank',
+              itemIds: [it.id],
+              tplShorts: [t.shortLabel]
+            });
+          } else {
+            const entry = map.get(key);
+            if (!entry.itemIds.includes(it.id)) entry.itemIds.push(it.id);
+            if (!entry.tplShorts.includes(t.shortLabel)) entry.tplShorts.push(t.shortLabel);
+          }
         }));
-        return list;
+        return Array.from(map.values());
       }
+
       function findExerciseMeta(exId) {
         for (const tpl of PROGRAM_TEMPLATES) for (const it of getTplItems(tpl)) if (it.id === exId) return { tpl, item: it };
         return null;
@@ -1019,12 +1282,36 @@
         return { id: data.id || docId, date: data.date || todayYMD(), templateId: data.templateId || 'alt-1', templateName: data.templateName || '', templateShortLabel: data.templateShortLabel || '', templateColor: data.templateColor || '#2563EB', durationMin: Number(data.durationMin || 0), poolMin: Number(data.poolMin || 0), note: data.note || '', items, updatedAt: data.updatedAt || '' };
       }
       function serializeTemplateForCloud(t) {
-        return cleanForFirestore({ id: t.id, name: t.name || 'Özel Program', shortLabel: t.shortLabel || 'Özel', color: t.color || '#2563EB', targetMin: Number(t.targetMin || 35), poolTarget: t.poolTarget || '20–30 dk', focus: t.focus || '', createdAt: Number(t.createdAt || Date.now()), blocksJson: JSON.stringify(t.blocks || []), updatedAt: new Date().toISOString(), lastClientId: clientId });
+        return cleanForFirestore({
+          id: t.id,
+          name: t.name || 'Özel Program',
+          shortLabel: t.shortLabel || 'Özel',
+          color: t.color || '#2563EB',
+          targetMin: Number(t.targetMin || 35),
+          poolTarget: t.poolTarget || '20–30 dk',
+          focus: t.focus || '',
+          createdAt: Number(t.createdAt || Date.now()),
+          deleted: !!t.deleted,
+          blocksJson: JSON.stringify(t.blocks || []),
+          updatedAt: new Date().toISOString(),
+          lastClientId: clientId
+        });
       }
       function deserializeTemplateFromCloud(docId, data) {
         let blocks = [];
         try { blocks = data.blocksJson ? JSON.parse(data.blocksJson) : (Array.isArray(data.blocks) ? data.blocks : []); } catch (e) {}
-        return { id: data.id || docId, name: data.name || 'Özel Program', shortLabel: data.shortLabel || 'Özel', color: data.color || '#2563EB', targetMin: Number(data.targetMin || 35), poolTarget: data.poolTarget || '20–30 dk', focus: data.focus || '', createdAt: Number(data.createdAt || 0), blocks };
+        return {
+          id: data.id || docId,
+          name: data.name || 'Özel Program',
+          shortLabel: data.shortLabel || 'Özel',
+          color: data.color || '#2563EB',
+          targetMin: Number(data.targetMin || 35),
+          poolTarget: data.poolTarget || '20–30 dk',
+          focus: data.focus || '',
+          createdAt: Number(data.createdAt || 0),
+          deleted: !!data.deleted,
+          blocks
+        };
       }
 
       const storageAdapter = {
@@ -1048,7 +1335,8 @@
           out.measurements = Array.isArray(out.measurements) ? out.measurements : [];
           out.customTemplates = Array.isArray(out.customTemplates) ? out.customTemplates : [];
           out.customGlossary = Array.isArray(out.customGlossary) ? out.customGlossary : [];
-          PROGRAM_TEMPLATES = BUILTIN_TEMPLATES.concat(out.customTemplates);
+          state = out;
+          syncAllTemplates();
           out.activeDraft = ensureDraftShape(out.activeDraft);
           return out;
         },
@@ -1116,7 +1404,7 @@
       let state = storageAdapter.loadState();
       syncAllTemplates();
       let currentTab = 'workout', currentTrackSub = 'sessions';
-      let selectedWeightExId = getAllTrackableExercises()[0]?.id || 'alt1_2A', glossaryCat = 'Tümü';
+      let selectedWeightExKey = getAllTrackableExercises()[0]?.key || 'gid:3', glossaryCat = 'Tümü';
       const openAccordions = new Set();
       let confirmCallback = null, uiTimerInterval = null;
       let builderDraft = null, builderEditingId = null;
@@ -1204,6 +1492,16 @@
         else { wrap.classList.remove('running'); btn.textContent = elapsed > 0 ? '▶ Devam' : '▶ Başlat'; btn.className = 'btn btn-start'; if (stateLbl) stateLbl.textContent = elapsed > 0 ? 'Duraklatıldı' : 'Hazır'; }
       }
       function ensureTimerTick() { clearInterval(uiTimerInterval); if (state.timerState.isRunning) uiTimerInterval = setInterval(syncTimerUI, 500); }
+
+      function autoStartTimerIfNeeded() {
+        const ts = state.timerState;
+        if (!ts || ts.isRunning) return;
+        ts.startedAt = Date.now();
+        ts.isRunning = true;
+        ensureTimerTick();
+        syncTimerUI();
+        save('Süre otomatik başlatıldı ▶', { immediateMeta: true });
+      }
 
       function openManualDurationModal() {
         const d = state.activeDraft, elapsedMin = Math.round(getElapsedMs() / 60000), curVal = d.manualDurationMin !== '' ? d.manualDurationMin : (elapsedMin > 0 ? String(elapsedMin) : '');
@@ -1336,33 +1634,121 @@
         if (outBtn) outBtn.addEventListener('click', async () => { closeModal('infoModal'); await signOut(auth); toast('Çıkış yapıldı'); });
       }
 
-      function getPreviousExerciseData(exerciseId, excludeSessionId) {
-        const meta = findExerciseMeta(exerciseId), isPlank = meta ? meta.item.kind === 'plank' : false;
-        const hits = state.sessions.filter(s => s.id !== excludeSessionId && s.items && s.items[exerciseId] && Array.isArray(s.items[exerciseId].sets) && s.items[exerciseId].sets.some(r => isSetFilled(r, isPlank))).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-        return hits.length ? { date: hits[0].date, sets: hits[0].items[exerciseId].sets } : null;
+      /* ---- PROGRAMLAR ARASI ORTAK HAREKET GEÇMİŞİ ---- */
+      function getExerciseHistoryByKey(trackKey, isPlankHint = false) {
+        const allEx = getAllTrackableExercises();
+        const exEntry = allEx.find(x => x.key === trackKey);
+        const isPlank = exEntry ? exEntry.isPlank : isPlankHint;
+        const itemIdSet = new Set(exEntry ? exEntry.itemIds : []);
+        const rows = [];
+
+        state.sessions.forEach(s => {
+          if (!s.items || typeof s.items !== 'object') return;
+          const tplMeta = getSessionTplMeta(s);
+
+          Object.entries(s.items).forEach(([itemId, rec]) => {
+            if (!rec || !Array.isArray(rec.sets)) return;
+            const matches = itemIdSet.has(itemId) || resolveTrackKeyForItemId(itemId) === trackKey;
+            if (!matches) return;
+
+            const filled = rec.sets.filter(r => isSetFilled(r, isPlank));
+            if (!filled.length) return;
+
+            let topVal = NaN, topReps = '', totalVol = 0;
+            const setsSummary = [];
+
+            filled.forEach(r => {
+              const v = parseNum(isPlank ? r.sec : r.weight);
+              if (!Number.isNaN(v)) {
+                if (Number.isNaN(topVal) || v > topVal) {
+                  topVal = v;
+                  topReps = isPlank ? '' : (String(r.reps || '').trim());
+                }
+                if (!isPlank) {
+                  const repsNum = parseNum(r.reps);
+                  if (!Number.isNaN(repsNum)) totalVol += v * repsNum;
+                  setsSummary.push(`${fmtNum(v, 1)}×${String(r.reps || '-').trim()}`);
+                } else {
+                  setsSummary.push(`${fmtNum(v, 1)} sn`);
+                }
+              }
+            });
+
+            if (!Number.isNaN(topVal)) {
+              rows.push({
+                date: s.date,
+                updatedAt: s.updatedAt || '',
+                tplShort: tplMeta.shortLabel,
+                tplName: tplMeta.name,
+                tplColor: tplMeta.color,
+                weight: topVal,
+                reps: topReps,
+                setsText: setsSummary.join(', '),
+                setCount: filled.length,
+                volume: Math.round(totalVol),
+                isManual: false
+              });
+            }
+          });
+        });
+
+        (state.manualLogs || []).forEach(m => {
+          const matches = itemIdSet.has(m.exerciseId) || resolveTrackKeyForItemId(m.exerciseId) === trackKey;
+          if (!matches) return;
+          const v = parseNum(m.weight);
+          if (!Number.isNaN(v)) {
+            rows.push({
+              date: m.date,
+              updatedAt: '',
+              tplShort: 'Manuel',
+              tplName: 'Manuel Kayıt',
+              tplColor: '#64748B',
+              weight: v,
+              reps: String(m.reps || '').trim(),
+              setsText: isPlank ? `${fmtNum(v, 1)} sn` : `${fmtNum(v, 1)}×${String(m.reps || '-').trim()}`,
+              setCount: 1,
+              volume: 0,
+              isManual: true
+            });
+          }
+        });
+
+        return rows.sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.updatedAt).localeCompare(String(b.updatedAt)));
       }
+
+      function getPreviousExerciseData(item, excludeSessionId) {
+        if (!item || (item.kind !== 'weight' && item.kind !== 'plank')) return null;
+        const trackKey = getExerciseTrackKey(item);
+        const isPlank = item.kind === 'plank';
+        const candidates = [];
+
+        state.sessions.forEach(s => {
+          if (s.id === excludeSessionId || !s.items || typeof s.items !== 'object') return;
+          const tplMeta = getSessionTplMeta(s);
+          Object.entries(s.items).forEach(([itemId, rec]) => {
+            if (!rec || !Array.isArray(rec.sets)) return;
+            if (resolveTrackKeyForItemId(itemId) !== trackKey) return;
+            if (!rec.sets.some(r => isSetFilled(r, isPlank))) return;
+            candidates.push({ date: s.date, updatedAt: s.updatedAt || '', tplShort: tplMeta.shortLabel, sets: rec.sets });
+          });
+        });
+
+        candidates.sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        return candidates.length ? candidates[0] : null;
+      }
+
       function formatPrevRef(it, excludeSessionId) {
         if (it.kind !== 'weight' && it.kind !== 'plank') return '';
-        const prev = getPreviousExerciseData(it.id, excludeSessionId);
+        const prev = getPreviousExerciseData(it, excludeSessionId);
         if (!prev) return '';
         const isPlank = it.kind === 'plank', filled = prev.sets.filter(r => isSetFilled(r, isPlank));
         let topVal = NaN, topReps = '';
         filled.forEach(r => { const v = parseNum(isPlank ? r.sec : r.weight); if (!Number.isNaN(v) && (Number.isNaN(topVal) || v > topVal)) { topVal = v; topReps = isPlank ? '' : (r.reps || ''); } });
-        return Number.isNaN(topVal) ? '' : (isPlank ? `Son: ${fmtDateShortTR(prev.date)} • ${fmtNum(topVal, 1)} sn` : `Son: ${fmtDateShortTR(prev.date)} • ${fmtNum(topVal, 1)} kg${topReps ? ' × ' + topReps : ''}`);
-      }
-      function getExerciseHistory(exId) {
-        const meta = findExerciseMeta(exId), isPlank = meta ? meta.item.kind === 'plank' : false, rows = [];
-        state.sessions.forEach(s => {
-          const rec = s.items && s.items[exId];
-          if (!rec || !Array.isArray(rec.sets)) return;
-          const filled = rec.sets.filter(r => isSetFilled(r, isPlank));
-          if (!filled.length) return;
-          let topVal = NaN, topReps = '';
-          filled.forEach(r => { const v = parseNum(isPlank ? r.sec : r.weight); if (!Number.isNaN(v) && (Number.isNaN(topVal) || v > topVal)) { topVal = v; topReps = isPlank ? '' : (r.reps || ''); } });
-          if (!Number.isNaN(topVal)) rows.push({ date: s.date, weight: topVal, reps: topReps });
-        });
-        (state.manualLogs || []).filter(m => m.exerciseId === exId).forEach(m => { const v = parseNum(m.weight); if (!Number.isNaN(v)) rows.push({ date: m.date, weight: v, reps: m.reps || '' }); });
-        return rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        if (Number.isNaN(topVal)) return '';
+        const tplTag = prev.tplShort ? ` (${prev.tplShort})` : '';
+        return isPlank
+          ? `Son: ${fmtDateShortTR(prev.date)} • ${fmtNum(topVal, 1)} sn${tplTag}`
+          : `Son: ${fmtDateShortTR(prev.date)} • ${fmtNum(topVal, 1)} kg${topReps ? ' × ' + topReps : ''}${tplTag}`;
       }
 
       function loadSessionIntoDraft(session) {
@@ -1415,9 +1801,9 @@
 
       function bindSetAreaEvents(container) {
         const d = state.activeDraft;
-        container.querySelectorAll('.js-set-w').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].sets[Number(inp.dataset.idx)].weight = inp.value; save(); }));
-        container.querySelectorAll('.js-set-r').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].sets[Number(inp.dataset.idx)].reps = inp.value; save(); }));
-        container.querySelectorAll('.js-set-sec').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].sets[Number(inp.dataset.idx)].sec = inp.value; save(); }));
+        container.querySelectorAll('.js-set-w').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].sets[Number(inp.dataset.idx)].weight = inp.value; if (inp.value.trim() !== '') autoStartTimerIfNeeded(); save(); }));
+        container.querySelectorAll('.js-set-r').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].sets[Number(inp.dataset.idx)].reps = inp.value; if (inp.value.trim() !== '') autoStartTimerIfNeeded(); save(); }));
+        container.querySelectorAll('.js-set-sec').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].sets[Number(inp.dataset.idx)].sec = inp.value; if (inp.value.trim() !== '') autoStartTimerIfNeeded(); save(); }));
         container.querySelectorAll('.js-add-set').forEach(btn => btn.addEventListener('click', () => {
           const meta = findExerciseMeta(btn.dataset.id); if (!meta) return;
           const rec = d.items[btn.dataset.id]; if (rec.sets.length >= MAX_SETS) return;
@@ -1441,7 +1827,7 @@
 
       function renderWorkout() {
         const d = ensureDraftShape(state.activeDraft); state.activeDraft = d;
-        const tpl = getTpl(d.templateId), isCustom = isCustomTemplateId(tpl.id), today = todayYMD(), yesterday = addDaysYMD(today, -1);
+        const tpl = getTpl(d.templateId), today = todayYMD(), yesterday = addDaysYMD(today, -1);
         const suggestedId = storageAdapter.suggestNextTemplateId(state.sessions), suggestedTpl = getTpl(suggestedId);
         const allItems = getTplItems(tpl), doneCount = allItems.filter(it => d.items[it.id] && d.items[it.id].done).length, pct = allItems.length ? Math.round((doneCount / allItems.length) * 100) : 0;
         let html = `
@@ -1459,7 +1845,13 @@
               ${PROGRAM_TEMPLATES.map(t => { const isAct = d.templateId === t.id, col = t.color || getTplColor(t.id); return `<button type="button" class="tpl-tab ${isAct ? 'active' : ''}" data-tpl="${esc(t.id)}" style="${isAct ? `background:${col};box-shadow:0 4px 12px ${col}44;` : ''}"><strong>${esc(t.name.replace('Full Body ', 'FB '))}</strong><small>~${fmtNum(Number(t.targetMin || 35), 1)} dk</small></button>`; }).join('')}
               <button type="button" id="addProgramTabBtn" class="tpl-tab-add"><span class="tpl-tab-add-icon">＋</span><small>Program</small></button>
             </div>
-            ${isCustom ? `<div class="custom-tpl-bar"><span class="custom-tpl-bar-lbl">Özel Program: ${esc(tpl.name)}</span><div class="custom-tpl-bar-btns"><button type="button" id="editCustomTplBtn" class="btn btn-sm btn-soft">✎ Düzenle</button><button type="button" id="delCustomTplBtn" class="btn btn-sm btn-danger">Sil</button></div></div>` : ''}
+            <div class="custom-tpl-bar">
+              <span class="custom-tpl-bar-lbl">Program: ${esc(tpl.name)}</span>
+              <div class="custom-tpl-bar-btns">
+                <button type="button" id="editCustomTplBtn" class="btn btn-sm btn-soft">✎ Düzenle</button>
+                <button type="button" id="delCustomTplBtn" class="btn btn-sm btn-danger">Sil</button>
+              </div>
+            </div>
             <div class="progress-wrap"><div class="progress-head"><span id="progressLabelText">Tamamlanan: ${doneCount} / ${allItems.length} aktivite</span><span id="progressPctText">%${pct}</span></div><div class="progress-track"><div id="progressFillBar" class="progress-fill" style="width:${pct}%"></div></div></div>
           </div>`;
 
@@ -1468,10 +1860,11 @@
           html += `<div class="block-card ${theme.cls}"><div class="block-head"><div class="block-head-left"><span class="block-icon">${theme.icon}</span><div><div class="block-title">${esc(block.title)}</div>${block.sub ? `<div class="block-sub">${esc(block.sub)}</div>` : ''}</div></div><span class="block-count-pill">${block.items.length} aktivite</span></div>`;
           block.items.forEach(it => {
             const rec = d.items[it.id] || createDefaultItemRecord(it), g = findGlossaryEntry(it.gid), refText = formatPrevRef(it, d.editingSessionId), isOpen = openAccordions.has(it.id);
+            const imgMarkup = renderExerciseImageMarkup(it, it.name);
             html += `<div class="act-item ${rec.done ? 'is-done' : ''}" id="act-card-${it.id}"><div class="act-head"><span class="act-code ${it.kind === 'pool' ? 'is-pool' : ''}">${esc(it.code)}</span><div class="act-info"><div class="act-name">${esc(it.name)}</div><div class="act-meta">${esc(it.cat || 'Genel')}${it.equip ? ' • ' + esc(it.equip) : ''}${it.target ? ` • Hedef: <strong>${esc(it.target)}</strong>` : ''}</div>${refText ? `<span class="act-ref">${esc(refText)}</span>` : ''}${it.restText ? `<span class="act-rest-note">${esc(it.restText)}</span>` : ''}</div><button type="button" class="main-check ${rec.done ? 'checked' : ''} js-main-check" data-id="${it.id}">✓</button></div>`;
             if (it.kind === 'weight' || it.kind === 'warmup_set' || it.kind === 'plank') html += `<div class="sets-box" id="sets-wrap-${it.id}">${renderSetsMarkup(it, rec)}</div>`;
             else if (it.kind === 'pool') { const pVal = String(rec.minutes || ''); html += `<div class="pool-row"><div class="inp-wrap"><input type="text" inputmode="numeric" class="js-pool-min" data-id="${it.id}" value="${esc(pVal)}" placeholder="25" /><span class="inp-unit">dk</span></div>${[20, 25, 30].map(m => `<button type="button" class="pool-chip ${pVal === String(m) ? 'active' : ''} js-pool-quick" data-id="${it.id}" data-min="${m}">${m} dk</button>`).join('')}</div>`; }
-            html += `<details class="act-acc js-act-acc" data-id="${it.id}" ${isOpen ? 'open' : ''}><summary><span>Nasıl Yapılır? &amp; Alternatif</span><span>▾</span></summary><div class="act-acc-body"><p><strong>Yapılış:</strong> ${esc(it.desc || (g && g.steps) || 'Açıklama eklenmedi.')}</p>${(it.note || (g && g.defaultNote)) ? `<p><strong>Koç Notu:</strong> ${esc(it.note || g.defaultNote)}</p>` : ''}${(it.alt || (g && g.alt)) ? `<p><strong>Alternatif:</strong> ${esc(it.alt || g.alt)}</p>` : ''}</div></details></div>`;
+            html += `<details class="act-acc js-act-acc" data-id="${it.id}" ${isOpen ? 'open' : ''}><summary><span>Nasıl Yapılır? &amp; Alternatif</span><span>▾</span></summary><div class="act-acc-body"><p><strong>Yapılış:</strong> ${esc(it.desc || (g && g.steps) || 'Açıklama eklenmedi.')}</p>${(it.note || (g && g.defaultNote)) ? `<p><strong>Koç Notu:</strong> ${esc(it.note || g.defaultNote)}</p>` : ''}${(it.alt || (g && g.alt)) ? `<p><strong>Alternatif:</strong> ${esc(it.alt || g.alt)}</p>` : ''}${imgMarkup}</div></details></div>`;
           });
           html += `</div>`;
         });
@@ -1489,12 +1882,36 @@
         root.querySelectorAll('.tpl-tab').forEach(btn => btn.addEventListener('click', () => { if (btn.dataset.tpl === d.templateId) return; state.activeDraft = makeEmptyDraft(d.date, btn.dataset.tpl); save(); renderWorkout(); }));
         document.getElementById('addProgramTabBtn').addEventListener('click', () => openProgramBuilder(null));
         const editTplBtn = document.getElementById('editCustomTplBtn'); if (editTplBtn) editTplBtn.addEventListener('click', () => openProgramBuilder(tpl));
-        const delTplBtn = document.getElementById('delCustomTplBtn'); if (delTplBtn) delTplBtn.addEventListener('click', () => openConfirm('Özel Programı Sil', `"${tpl.name}" silinsin mi?`, () => { state.customTemplates = state.customTemplates.filter(t => t.id !== tpl.id); syncAllTemplates(); state.activeDraft = makeEmptyDraft(d.date, PROGRAM_TEMPLATES[0].id); storageAdapter.deleteTemplateDoc(tpl.id); save('Silindi', { immediateMeta: true }); renderWorkout(); }));
-        root.querySelectorAll('.js-main-check').forEach(btn => btn.addEventListener('click', () => { const rec = d.items[btn.dataset.id]; if (!rec) return; rec.done = !rec.done; btn.classList.toggle('checked', rec.done); document.getElementById(`act-card-${btn.dataset.id}`)?.classList.toggle('is-done', rec.done); updateProgressBarOnly(); save(); }));
+        const delTplBtn = document.getElementById('delCustomTplBtn');
+        if (delTplBtn) {
+          delTplBtn.addEventListener('click', () => {
+            if (PROGRAM_TEMPLATES.length <= 1) {
+              toast('En az 1 program kalmalı.');
+              return;
+            }
+            openConfirm('Programı Sil', `"${tpl.name}" silinsin mi?`, () => {
+              if (!isCustomTemplateId(tpl.id)) {
+                const tombstone = { id: tpl.id, name: tpl.name, shortLabel: tpl.shortLabel, color: tpl.color, createdAt: 0, deleted: true, blocks: [] };
+                const idx = state.customTemplates.findIndex(t => t.id === tpl.id);
+                if (idx >= 0) state.customTemplates[idx] = tombstone;
+                else state.customTemplates.push(tombstone);
+                storageAdapter.saveTemplateDoc(tombstone);
+              } else {
+                state.customTemplates = state.customTemplates.filter(t => t.id !== tpl.id);
+                storageAdapter.deleteTemplateDoc(tpl.id);
+              }
+              syncAllTemplates();
+              state.activeDraft = makeEmptyDraft(d.date, PROGRAM_TEMPLATES[0].id);
+              save('Silindi', { immediateMeta: true });
+              renderWorkout();
+            });
+          });
+        }
+        root.querySelectorAll('.js-main-check').forEach(btn => btn.addEventListener('click', () => { const rec = d.items[btn.dataset.id]; if (!rec) return; rec.done = !rec.done; if (rec.done) autoStartTimerIfNeeded(); btn.classList.toggle('checked', rec.done); document.getElementById(`act-card-${btn.dataset.id}`)?.classList.toggle('is-done', rec.done); updateProgressBarOnly(); save(); }));
         root.querySelectorAll('.js-act-acc').forEach(det => det.addEventListener('toggle', () => { if (det.open) openAccordions.add(det.dataset.id); else openAccordions.delete(det.dataset.id); }));
         bindSetAreaEvents(root);
-        root.querySelectorAll('.js-pool-min').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].minutes = inp.value; save(); }));
-        root.querySelectorAll('.js-pool-quick').forEach(qb => qb.addEventListener('click', () => { d.items[qb.dataset.id].minutes = qb.dataset.min; d.items[qb.dataset.id].done = true; save(`Yüzme ${qb.dataset.min} dk eklendi`); renderWorkout(); }));
+        root.querySelectorAll('.js-pool-min').forEach(inp => inp.addEventListener('input', () => { d.items[inp.dataset.id].minutes = inp.value; if (inp.value.trim() !== '') autoStartTimerIfNeeded(); save(); }));
+        root.querySelectorAll('.js-pool-quick').forEach(qb => qb.addEventListener('click', () => { d.items[qb.dataset.id].minutes = qb.dataset.min; d.items[qb.dataset.id].done = true; autoStartTimerIfNeeded(); save(`Yüzme ${qb.dataset.min} dk eklendi`); renderWorkout(); }));
         document.getElementById('draftNoteInput').addEventListener('input', e => { d.note = e.target.value; save(); });
         document.getElementById('saveSessionMainBtn').addEventListener('click', () => openConfirm('Seansı Kaydet', `${fmtDateLongTR(d.date)} • ${tpl.name} kaydedilsin mi?`, saveCurrentSession));
         document.getElementById('clearDraftBtn').addEventListener('click', () => openConfirm('Taslağı Temizle', 'Sıfırlansın mı?', () => { state.activeDraft = makeEmptyDraft(todayYMD(), storageAdapter.suggestNextTemplateId(state.sessions)); save('Temizlendi', { immediateMeta: true }); renderWorkout(); }));
@@ -1512,7 +1929,7 @@
       }
       function openProgramBuilder(existingTpl) {
         if (existingTpl) { builderEditingId = existingTpl.id; builderDraft = JSON.parse(JSON.stringify(existingTpl)); }
-        else { builderEditingId = null; const n = PROGRAM_TEMPLATES.length + 1; builderDraft = { id: uid('tpl'), name: `Full Body Alt. ${n}`, shortLabel: `Alt. ${n}`, color: TEMPLATE_COLOR_PALETTE[(n - 1) % TEMPLATE_COLOR_PALETTE.length], targetMin: 35, poolTarget: '20–30 dk', focus: '', createdAt: Date.now(), blocks: makeDefaultBuilderBlocks() }; }
+        else { builderEditingId = null; const n = PROGRAM_TEMPLATES.length + 1; builderDraft = { id: uid('tpl'), name: `Program ${n}`, shortLabel: `Program ${n}`, color: TEMPLATE_COLOR_PALETTE[(n - 1) % TEMPLATE_COLOR_PALETTE.length], targetMin: 35, poolTarget: '20–30 dk', focus: '', createdAt: Date.now(), blocks: makeDefaultBuilderBlocks() }; }
         renderBuilderBody(); document.getElementById('builderModal').classList.add('open');
       }
       function renderBuilderBody() {
@@ -1554,33 +1971,52 @@
         c.querySelectorAll('.js-lib-add').forEach(btn => btn.addEventListener('click', () => {
           const g = findGlossaryEntry(btn.dataset.gid); if (!g) return;
           const k = allowedKinds.includes(g.defaultKind) ? g.defaultKind : allowedKinds[0];
-          blk.items.push({ id: uid('act'), code: '•', gid: g.id, name: g.tr, cat: g.cat, equip: g.equip, kind: k, sets: g.defaultSets || 3, target: g.defaultTarget || '10–12', desc: g.steps, note: g.defaultNote, alt: g.alt });
+          blk.items.push({ id: uid('act'), code: '•', gid: g.id, name: g.tr, cat: g.cat, equip: g.equip, kind: k, sets: g.defaultSets || 3, target: g.defaultTarget || '10–12', desc: g.steps, note: g.defaultNote, alt: g.alt, imageUrl: g.imageUrl || '' });
           closeModal('libraryPickerModal'); renderBuilderBody();
         }));
       }
       function openCustomLibraryModal(fromPicker) {
         customLibReturnToPicker = !!fromPicker;
-        document.getElementById('customLibBody').innerHTML = `<div class="card"><div class="field" style="margin-bottom:9px;"><label for="clName">Aktivite Adı</label><input type="text" id="clName" /></div><div class="field" style="margin-bottom:9px;"><label for="clCat">Kategori</label><select id="clCat">${LIBRARY_CATEGORIES.map(c => `<option>${esc(c)}</option>`).join('')}</select></div><div class="field"><label for="clSteps">Yapılış</label><textarea id="clSteps"></textarea></div></div>`;
+        document.getElementById('customLibBody').innerHTML = `<div class="card"><div class="field" style="margin-bottom:9px;"><label for="clName">Aktivite Adı</label><input type="text" id="clName" /></div><div class="field" style="margin-bottom:9px;"><label for="clCat">Kategori</label><select id="clCat">${LIBRARY_CATEGORIES.map(c => `<option>${esc(c)}</option>`).join('')}</select></div><div class="field" style="margin-bottom:9px;"><label for="clImageUrl">Görsel Bağlantısı (İsteğe Bağlı)</label><input type="url" id="clImageUrl" placeholder="https://... veya ./images/hareket.jpg" /></div><div class="field"><label for="clSteps">Yapılış</label><textarea id="clSteps"></textarea></div></div>`;
         document.getElementById('customLibModal').classList.add('open');
       }
       function saveCustomLibraryItem() {
         const name = document.getElementById('clName').value.trim(); if (!name) { toast('Ad gir'); return; }
-        const entry = { id: uid('cg'), tr: name, en: 'Özel', cat: document.getElementById('clCat').value, equip: 'Serbest', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', steps: document.getElementById('clSteps').value.trim() || 'Kontrollü uygula.', isCustom: true };
+        const imgUrl = (document.getElementById('clImageUrl')?.value || '').trim();
+        const entry = { id: uid('cg'), tr: name, en: 'Özel', cat: document.getElementById('clCat').value, equip: 'Serbest', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', steps: document.getElementById('clSteps').value.trim() || 'Kontrollü uygula.', imageUrl: imgUrl, isCustom: true };
         state.customGlossary.push(entry); storageAdapter.saveGlossaryDoc(entry); closeModal('customLibModal');
         if (customLibReturnToPicker) renderLibraryPicker(); else renderGlossary();
       }
 
-      /* Takip, Sözlük, Özet */
+      /* Gelişmiş Grafik */
       function buildDateLineSVG(points, unit, color) {
-        if (!points.length) return `<div class="empty-state">Kayıt yok.</div>`;
-        const W = 320, H = 120, pL = 36, pR = 12, pT = 14, pB = 24, ys = points.map(p => p.val);
-        let minY = Math.min(...ys), maxY = Math.max(...ys); if (minY === maxY) { minY -= 1; maxY += 1; }
+        if (!points.length) return `<div class="empty-state">Bu hareket için henüz kayıt yok.</div>`;
+        const W = 340, H = 148, pL = 42, pR = 16, pT = 18, pB = 28;
+        const ys = points.map(p => p.val);
+        let minY = Math.min(...ys), maxY = Math.max(...ys);
+        if (minY === maxY) { minY = Math.max(0, minY - 2); maxY = maxY + 2; }
         const xFor = i => points.length === 1 ? (W + pL - pR) / 2 : pL + (i / (points.length - 1)) * (W - pL - pR);
         const yFor = v => pT + (1 - (v - minY) / (maxY - minY)) * (H - pT - pB);
         const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${xFor(i).toFixed(1)},${yFor(p.val).toFixed(1)}`).join(' ');
-        return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}"><path d="${path}" fill="none" stroke="${color}" stroke-width="2.5"/>${points.map((p, i) => `<circle cx="${xFor(i).toFixed(1)}" cy="${yFor(p.val).toFixed(1)}" r="4" fill="${color}"/>`).join('')}</svg>`;
+        const midY = (minY + maxY) / 2;
+        const grids = [maxY, midY, minY].map(v => {
+          const y = yFor(v).toFixed(1);
+          return `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3" stroke-width="1"/><text x="${pL - 6}" y="${Number(y) + 3.5}" text-anchor="end" font-size="9.5" fill="#64748B" font-weight="700">${fmtNum(v, 1)}</text>`;
+        }).join('');
+        const dots = points.map((p, i) => {
+          const cx = xFor(i).toFixed(1), cy = yFor(p.val).toFixed(1);
+          const showLbl = points.length <= 7 || i === 0 || i === points.length - 1;
+          return `<circle cx="${cx}" cy="${cy}" r="4.2" fill="${color}" stroke="#FFFFFF" stroke-width="1.8"/>${showLbl ? `<text x="${cx}" y="${Number(cy) - 8}" text-anchor="middle" font-size="9" fill="#0F172A" font-weight="800">${fmtNum(p.val, 1)}</text>` : ''}`;
+        }).join('');
+        const firstDate = fmtDateShortTR(points[0].date);
+        const lastDate = fmtDateShortTR(points[points.length - 1].date);
+        const xLbls = points.length === 1
+          ? `<text x="${xFor(0).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#64748B" font-weight="700">${firstDate}</text>`
+          : `<text x="${pL}" y="${H - 8}" text-anchor="start" font-size="9.5" fill="#64748B" font-weight="700">${firstDate}</text><text x="${W - pR}" y="${H - 8}" text-anchor="end" font-size="9.5" fill="#64748B" font-weight="700">${lastDate}</text>`;
+        return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">${grids}<path d="${path}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLbls}</svg>`;
       }
 
+      /* Takip, Sözlük, Özet */
       function renderTrack() {
         document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.subtab === currentTrackSub));
         const root = document.getElementById('trackRoot');
@@ -1590,9 +2026,90 @@
           root.querySelectorAll('.js-edit-ses').forEach(b => b.addEventListener('click', () => { const s = state.sessions.find(x => x.id === b.dataset.id); if (s) loadSessionIntoDraft(s); }));
           root.querySelectorAll('.js-del-ses').forEach(b => b.addEventListener('click', () => openConfirm('Sil', 'Seans silinsin mi?', () => { state.sessions = state.sessions.filter(x => x.id !== b.dataset.id); storageAdapter.deleteSessionDoc(b.dataset.id); renderTrack(); })));
         } else if (currentTrackSub === 'weights') {
-          const allEx = getAllTrackableExercises(), ex = allEx.find(x => x.id === selectedWeightExId) || allEx[0], hist = ex ? getExerciseHistory(ex.id) : [];
-          root.innerHTML = `<div class="card"><div class="field"><label for="weightExSelect">Hareket</label><select id="weightExSelect">${allEx.map(x => `<option value="${esc(x.id)}" ${x.id === ex?.id ? 'selected' : ''}>[${esc(x.tplShort)}] ${esc(x.name)}</option>`).join('')}</select></div>${buildDateLineSVG(hist.map(h => ({ date: h.date, val: h.weight })), ex?.unit || 'kg', '#0891B2')}</div>`;
-          document.getElementById('weightExSelect')?.addEventListener('change', e => { selectedWeightExId = e.target.value; renderTrack(); });
+          const allEx = getAllTrackableExercises();
+          const ex = allEx.find(x => x.key === selectedWeightExKey) || allEx[0];
+          const hist = ex ? getExerciseHistoryByKey(ex.key, ex.isPlank) : [];
+          const unit = ex?.unit || 'kg';
+
+          const lastRow = hist.length ? hist[hist.length - 1] : null;
+          const firstRow = hist.length ? hist[0] : null;
+          const prVal = hist.length ? Math.max(...hist.map(h => h.weight)) : NaN;
+          const totalDiff = (hist.length >= 2 && firstRow && lastRow) ? (lastRow.weight - firstRow.weight) : NaN;
+          const diffStr = Number.isNaN(totalDiff) ? '-' : `${totalDiff > 0 ? '+' : ''}${fmtNum(totalDiff, 1)} ${unit}`;
+          const diffCls = Number.isNaN(totalDiff) || totalDiff === 0 ? '' : (totalDiff > 0 ? 'pos' : 'neg');
+
+          // En yeni üstte olacak şekilde değişim hesaplanmış tablo satırları
+          const rowsWithDelta = hist.map((h, i) => {
+            const prev = i > 0 ? hist[i - 1] : null;
+            const delta = prev ? (h.weight - prev.weight) : null;
+            const isPR = !Number.isNaN(prVal) && h.weight === prVal && hist.length >= 2;
+            return Object.assign({}, h, { delta, isPR });
+          }).reverse();
+
+          const tableHtml = rowsWithDelta.length ? `
+            <div class="wt-table-wrap">
+              <table class="wt-table">
+                <thead>
+                  <tr>
+                    <th>Tarih</th>
+                    <th>Program</th>
+                    <th>En İyi Set</th>
+                    <th>Tüm Setler</th>
+                    <th>Değişim</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsWithDelta.map(r => {
+                    let deltaHtml = `<span class="wt-delta flat">İlk</span>`;
+                    if (r.delta !== null) {
+                      if (r.delta > 0) deltaHtml = `<span class="wt-delta up">▲ +${fmtNum(r.delta, 1)} ${unit}</span>`;
+                      else if (r.delta < 0) deltaHtml = `<span class="wt-delta down">▼ ${fmtNum(r.delta, 1)} ${unit}</span>`;
+                      else deltaHtml = `<span class="wt-delta flat">= Aynı</span>`;
+                    }
+                    const bestText = ex.isPlank
+                      ? `${fmtNum(r.weight, 1)} sn`
+                      : `${fmtNum(r.weight, 1)} kg${r.reps ? ' × ' + esc(r.reps) : ''}`;
+                    return `
+                      <tr>
+                        <td class="wt-date">${esc(fmtDateShortTR(r.date))}</td>
+                        <td><span class="wt-tpl-pill" style="background:${esc(r.tplColor)};">${esc(r.tplShort)}</span></td>
+                        <td class="wt-best">${bestText}${r.isPR ? `<span class="wt-pr-tag">PR</span>` : ''}</td>
+                        <td class="wt-sets">${esc(r.setsText || '-')}</td>
+                        <td>${deltaHtml}</td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>` : `<div class="empty-state">Bu hareket için henüz ağırlık kaydı yok. Antrenmanda set girdiğinde burada görünecek.</div>`;
+
+          root.innerHTML = `
+            <div class="card">
+              <div class="field">
+                <label for="weightExSelect">Hareket (Tüm Programlarda Ortak)</label>
+                <select id="weightExSelect">
+                  ${allEx.map(x => `<option value="${esc(x.key)}" ${x.key === ex?.key ? 'selected' : ''}>${esc(x.name)} (${x.tplShorts.length} program)</option>`).join('')}
+                </select>
+              </div>
+              ${ex ? `<div class="ex-meta-pills">
+                <span class="badge badge-teal">${esc(ex.cat)}</span>
+                <span class="badge">${esc(ex.tplShorts.join(', '))}</span>
+              </div>` : ''}
+              <div class="weight-kpi-strip">
+                <div class="wkpi"><div class="wkpi-val">${lastRow ? `${fmtNum(lastRow.weight, 1)} ${unit}` : '-'}</div><div class="wkpi-lbl">Son Değer</div></div>
+                <div class="wkpi"><div class="wkpi-val">${!Number.isNaN(prVal) ? `${fmtNum(prVal, 1)} ${unit}` : '-'}</div><div class="wkpi-lbl">En Yüksek (PR)</div></div>
+                <div class="wkpi"><div class="wkpi-val ${diffCls}">${diffStr}</div><div class="wkpi-lbl">Toplam Değişim</div></div>
+                <div class="wkpi"><div class="wkpi-val">${hist.length}</div><div class="wkpi-lbl">Kayıtlı Seans</div></div>
+              </div>
+              ${buildDateLineSVG(hist.map(h => ({ date: h.date, val: h.weight })), unit, '#0891B2')}
+            </div>
+            <div class="card">
+              <div class="card-title-row">
+                <h3 class="card-title">Ağırlık Takip Tablosu</h3>
+                <span class="badge">${hist.length} kayıt</span>
+              </div>
+              ${tableHtml}
+            </div>`;
+          document.getElementById('weightExSelect')?.addEventListener('change', e => { selectedWeightExKey = e.target.value; renderTrack(); });
         } else {
           const sorted = [...state.measurements].sort((a, b) => String(a.date).localeCompare(String(b.date)));
           root.innerHTML = `<div class="card"><div class="form-grid"><div class="field"><label for="msWeight">Kilo (kg)</label><input type="text" id="msWeight" /></div><div class="field"><label for="msWaist">Bel (cm)</label><input type="text" id="msWaist" /></div></div><button type="button" id="msSaveBtn" class="btn btn-teal btn-block" style="margin-top:10px;">Ölçüm Kaydet</button></div><div class="card">${buildDateLineSVG(sorted.filter(m => m.weightKg !== null).map(m => ({ date: m.date, val: Number(m.weightKg) })), 'kg', '#2563EB')}</div>`;
@@ -1613,7 +2130,10 @@
           return catOk && qOk;
         });
         document.getElementById('glossaryList').innerHTML = list.length
-          ? list.map((g, i) => `<div class="card"><div class="card-title-row"><div class="card-title">${i + 1}. ${esc(g.tr)}</div><span class="badge badge-teal">${esc(g.cat)}</span></div><p class="muted" style="margin:0 0 4px;"><strong>Ekipman:</strong> ${esc(g.equip || '-')}${g.alt ? ` • <strong>Alt:</strong> ${esc(g.alt)}` : ''}</p><p class="muted" style="margin:0;">${esc(g.steps)}</p></div>`).join('')
+          ? list.map((g, i) => {
+              const imgMarkup = renderExerciseImageMarkup(g, g.tr);
+              return `<div class="card"><div class="card-title-row"><div class="card-title">${i + 1}. ${esc(g.tr)}</div><span class="badge badge-teal">${esc(g.cat)}</span></div><p class="muted" style="margin:0 0 4px;"><strong>Ekipman:</strong> ${esc(g.equip || '-')}${g.alt ? ` • <strong>Alt:</strong> ${esc(g.alt)}` : ''}</p><p class="muted" style="margin:0;">${esc(g.steps)}</p>${imgMarkup ? `<details class="act-acc glossary-thumb-wrap"><summary><span>Görseli Göster</span><span>▾</span></summary><div class="act-acc-body">${imgMarkup}</div></details>` : ''}</div>`;
+            }).join('')
           : `<div class="card empty-state">Bu filtrede hareket bulunamadı.</div>`;
       }
 
@@ -1668,7 +2188,17 @@
         });
         document.getElementById('chronoManualEditBtn').addEventListener('click', openManualDurationModal);
         document.getElementById('chronoFinishBtn').addEventListener('click', () => openConfirm('Bitir & Kaydet', 'Kaydedilsin mi?', () => { if (state.timerState.isRunning) { state.timerState.accumulatedMs = getElapsedMs(); state.timerState.startedAt = null; state.timerState.isRunning = false; } saveCurrentSession(); }));
-        document.getElementById('chronoResetBtn').addEventListener('click', () => openConfirm('Sıfırla', '00:00:00 yapılsın mı?', () => { state.timerState.isRunning = false; state.timerState.startedAt = null; state.timerState.accumulatedMs = 0; save('Sıfırlandı', { immediateMeta: true }); syncTimerUI(); }));
+        document.getElementById('chronoResetBtn').addEventListener('click', () => openConfirm('Sıfırla', 'Kronometre ve girilen tüm aktivite verileri sıfırlansın mı?', () => {
+          const d = state.activeDraft || makeEmptyDraft(todayYMD(), PROGRAM_TEMPLATES[0].id);
+          state.timerState.isRunning = false;
+          state.timerState.startedAt = null;
+          state.timerState.accumulatedMs = 0;
+          state.activeDraft = makeEmptyDraft(d.date, d.templateId);
+          ensureTimerTick();
+          save('Süre ve aktiviteler sıfırlandı', { immediateMeta: true });
+          syncTimerUI();
+          renderWorkout();
+        }));
 
         document.getElementById('builderCloseBtn').addEventListener('click', () => closeModal('builderModal'));
         document.getElementById('builderCancelBtn').addEventListener('click', () => closeModal('builderModal'));
