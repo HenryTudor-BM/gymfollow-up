@@ -907,7 +907,47 @@
         44: [IMG_BASE + 'Dead_Bug/0.jpg', IMG_BASE + 'Dead_Bug/1.jpg'],
 
         22: [],
-        45: []
+        45: [],
+
+        // Yeni Eklenen Hareketler
+        47: [IMG_BASE + 'Cat_Stretch/0.jpg', IMG_BASE + 'Cat_Stretch/1.jpg'],
+        48: [IMG_BASE + 'Pullups/0.jpg', IMG_BASE + 'Pullups/1.jpg'],
+        49: [IMG_BASE + 'Scapular_Push_Up/0.jpg', IMG_BASE + 'Scapular_Push_Up/1.jpg'],
+
+        50: [IMG_BASE + 'Butterfly/0.jpg', IMG_BASE + 'Butterfly/1.jpg'],
+        51: [IMG_BASE + 'Decline_Dumbbell_Bench_Press/0.jpg', IMG_BASE + 'Decline_Dumbbell_Bench_Press/1.jpg'],
+        52: [IMG_BASE + 'Incline_Chest_Press_Machine/0.jpg', IMG_BASE + 'Incline_Chest_Press_Machine/1.jpg'],
+
+        53: [IMG_BASE + 'Straight-Arm_Pulldown/0.jpg', IMG_BASE + 'Straight-Arm_Pulldown/1.jpg'],
+        54: [IMG_BASE + 'Close-Grip_Front_Lat_Pulldown/0.jpg', IMG_BASE + 'Close-Grip_Front_Lat_Pulldown/1.jpg'],
+        55: [IMG_BASE + 'Leverage_Iso_Row/0.jpg', IMG_BASE + 'Leverage_Iso_Row/1.jpg'],
+
+        56: [IMG_BASE + 'Hack_Squat/0.jpg', IMG_BASE + 'Hack_Squat/1.jpg'],
+        57: [IMG_BASE + 'Dumbbell_Lunges/0.jpg', IMG_BASE + 'Dumbbell_Lunges/1.jpg'],
+        58: [IMG_BASE + 'Barbell_Hip_Thrust/0.jpg', IMG_BASE + 'Barbell_Hip_Thrust/1.jpg'],
+        59: [IMG_BASE + 'Standing_Calf_Raises/0.jpg', IMG_BASE + 'Standing_Calf_Raises/1.jpg'],
+
+        60: [IMG_BASE + 'Cable_Lateral_Raise/0.jpg', IMG_BASE + 'Cable_Lateral_Raise/1.jpg'],
+        61: [IMG_BASE + 'Arnold_Dumbbell_Press/0.jpg', IMG_BASE + 'Arnold_Dumbbell_Press/1.jpg'],
+        62: [IMG_BASE + 'Machine_Shoulder_Military_Press/0.jpg', IMG_BASE + 'Machine_Shoulder_Military_Press/1.jpg'],
+
+        63: [IMG_BASE + 'Incline_Dumbbell_Curl/0.jpg', IMG_BASE + 'Incline_Dumbbell_Curl/1.jpg'],
+        64: [IMG_BASE + 'EZ-Bar_Curl/0.jpg', IMG_BASE + 'EZ-Bar_Curl/1.jpg'],
+        65: [IMG_BASE + 'Preacher_Curl/0.jpg', IMG_BASE + 'Preacher_Curl/1.jpg'],
+
+        66: [IMG_BASE + 'EZ-Bar_Skullcrusher/0.jpg', IMG_BASE + 'EZ-Bar_Skullcrusher/1.jpg'],
+        67: [IMG_BASE + 'Triceps_Pushdown/0.jpg', IMG_BASE + 'Triceps_Pushdown/1.jpg'],
+        68: [IMG_BASE + 'Cable_One_Arm_Tricep_Extension/0.jpg', IMG_BASE + 'Cable_One_Arm_Tricep_Extension/1.jpg'],
+
+        46: [IMG_BASE + 'Reverse_Crunch/0.jpg', IMG_BASE + 'Reverse_Crunch/1.jpg'],
+        69: [IMG_BASE + 'Side_Bridge/0.jpg', IMG_BASE + 'Side_Bridge/1.jpg'],
+        70: [IMG_BASE + 'Ab_Roller/0.jpg', IMG_BASE + 'Ab_Roller/1.jpg'],
+        71: [IMG_BASE + 'Russian_Twist/0.jpg', IMG_BASE + 'Russian_Twist/1.jpg'],
+        72: [IMG_BASE + 'Pallof_Press/0.jpg', IMG_BASE + 'Pallof_Press/1.jpg'],
+
+        73: [],
+        74: [],
+        75: []
       };
 
       const BUILTIN_TEMPLATES = [
@@ -1023,7 +1063,55 @@
 
         // Havuz
         { id: 22, tr: 'Antrenman Sonrası Yüzme', en: 'Post-Workout Swimming', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '20–30 dk', defaultNote: 'Rahat nefesli tempo.', steps: '20–30 dk orta-hafif tempo yüz.', mistake: 'Yüksek sprint atmak.', alt: 'Hafif yürüyüş', tpl: 'Program 1 / 2' },
-        { id: 45, tr: 'Aralıklı Serbest Yüzme (Hafif-Orta)', en: 'Interval Freestyle Swim', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '15–25 dk', defaultNote: 'Her 2 tur sonunda 20 sn rahat nefeslen.', steps: 'Ritmik kulaçlarla sabit hızda turlar at.', mistake: 'Nefes nefese kalmak.', alt: 'Sırtüstü Yüzme', tpl: 'Kütüphane' }
+        { id: 45, tr: 'Aralıklı Serbest Yüzme (Hafif-Orta)', en: 'Interval Freestyle Swim', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '15–25 dk', defaultNote: 'Her 2 tur sonunda 20 sn rahat nefeslen.', steps: 'Ritmik kulaçlarla sabit hızda turlar at.', mistake: 'Nefes nefese kalmak.', alt: 'Sırtüstü Yüzme', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Isınma Hareketleri
+        { id: 47, tr: 'Cat-Cow (Kedi-İnek Esnemesi)', en: 'Cat-Cow Stretch', cat: 'Isınma', equip: 'Mat', defaultKind: 'simple', defaultSets: 0, defaultTarget: '8–10 tekrar', defaultNote: 'Omurgayı ve beli ağır çekişler öncesi rahatlatır.', steps: 'Dört ayak üzerinde nefes alırken beli hafifçe çukurlaştırıp başı kaldır, verirken sırtı kubbele.', mistake: 'Hareketi aceleyle yapıp nefes tutmak.', alt: "World's Greatest Stretch", tpl: 'Kütüphane' },
+        { id: 48, tr: 'Dead Hang (Barfiks Barında Asılma)', en: 'Dead Hang', cat: 'Isınma', equip: 'Barfiks Barı', defaultKind: 'simple', defaultSets: 0, defaultTarget: '20–30 sn', defaultNote: 'Omuz kapsülünü açar ve kavrama gücünü ısıtır; yüzme öncesi faydalıdır.', steps: 'Barı omuz genişliğinde kavra ve omuzları gevşeterek kontrollü şekilde asılı kal.', mistake: 'Ani sıçramayla bara asılmak veya ağrılı omuzu zorlamak.', alt: 'Band Pull-Apart', tpl: 'Kütüphane' },
+        { id: 49, tr: 'Scapular Push-Up (Kürek Kemiği Şınavı)', en: 'Scapular Push-Up', cat: 'Isınma', equip: 'Mat / Vücut Ağırlığı', defaultKind: 'simple', defaultSets: 0, defaultTarget: '10–12 tekrar', defaultNote: 'Kürek kemiklerini aktive ederek itişlerde omuz stabilitesini artırır.', steps: 'Dirsekleri bükmeden plank pozisyonunda kürek kemiklerini birbirine yaklaştırıp uzaklaştır.', mistake: 'Dirsekleri bükmek veya beli düşürmek.', alt: 'Arm Swings', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Göğüs Hareketleri
+        { id: 50, tr: 'Pec Deck Fly (Kelebek Makinesi)', en: 'Pec Deck Machine Fly', cat: 'Göğüs', equip: 'Pec Deck Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Tepede 1 sn göğsü sıkıştır.', steps: 'Sırtını yasla, dirsekler hafif bükülü halde kolları önde birleştirip kontrollü aç.', mistake: 'Kolları gereğinden fazla geriye açarak omuzu zorlamak.', alt: 'Cable Crossover', tpl: 'Kütüphane' },
+        { id: 51, tr: 'Decline Dumbbell Press (Eğimli Aşağı İtiş)', en: 'Decline Dumbbell Press', cat: 'Göğüs', equip: 'Decline Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–12', defaultMaxReps: 12, defaultNote: 'Alt göğüs odaklı kontrollü itiş.', steps: 'Ayakları sehpaya sabitleyip dambılları alt göğüs hizasından yukarı it.', mistake: 'Ağırlığı göğüste sektirmek.', alt: 'Flat DB Bench Press', tpl: 'Kütüphane' },
+        { id: 52, tr: 'Incline Machine Chest Press', en: 'Incline Machine Chest Press', cat: 'Göğüs', equip: 'Üst Göğüs Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Yorgun günlerde güvenli üst göğüs alternatifi.', steps: 'Koltuk ayarını üst göğse göre yapıp kolları kontrollü ileri it.', mistake: 'Omuzları kulaklara çekmek.', alt: 'Incline Dumbbell Press', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Sırt Hareketleri
+        { id: 53, tr: 'Straight-Arm Pulldown (Düz Kol Kablo Çekiş)', en: 'Straight-Arm Pulldown', cat: 'Sırt', equip: 'Kablo + Düz Bar / Halat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Kanatları izole eder; yüzme kulaç itişini destekler.', steps: 'Dirsekler sabit hafif bükülü, barı uyluklara kadar bastırıp kontrollü yukarı bırak.', mistake: 'Dirsekleri bükerek triceps hareketine çevirmek.', alt: 'Lat Pulldown', tpl: 'Kütüphane' },
+        { id: 54, tr: 'Close-Grip Lat Pulldown (Dar / V-Bar Çekiş)', en: 'Close-Grip V-Bar Pulldown', cat: 'Sırt', equip: 'Lat Pulldown + V-Bar', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Alt kanatlara ve sırt kalınlığına odaklanır.', steps: 'V-barı göğüs kafesine doğru dirsekleri gövdeye yakın indirerek çek.', mistake: 'Gövdeyi aşırı geriye yatırmak.', alt: 'Wide-Grip Lat Pulldown', tpl: 'Kütüphane' },
+        { id: 55, tr: 'Seated Machine Row (Makine Sırt Çekiş)', en: 'Seated Machine Row', cat: 'Sırt', equip: 'Göğüs Destekli Row Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Göğüs desteği bel yükünü azaltır.', steps: 'Göğsünü pede yasla, dirsekleri geriye çekip kürek kemiklerini 1 sn sık.', mistake: 'Omuzları öne yuvarlamak.', alt: 'Seated Cable Row', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Üst Bacak Hareketleri
+        { id: 56, tr: 'Hack Squat / Smith Machine Squat', en: 'Hack Squat', cat: 'Üst Bacak', equip: 'Hack Squat / Smith Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–12', defaultMaxReps: 12, defaultNote: 'Leg Press için güçlü ön bacak alternatifi.', steps: 'Omuzları pede yaslayıp kontrollü çömel, topuklardan güç alarak yüksel.', mistake: 'En üstte dizleri sert kilitlemek.', alt: 'Leg Press', tpl: 'Kütüphane' },
+        { id: 57, tr: 'Walking Lunge (Dambıl Hamle)', en: 'Dumbbell Walking Lunge', cat: 'Üst Bacak', equip: 'Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12 (adım)', defaultMaxReps: 12, defaultNote: 'Denge, kalça ve bacak gücünü birlikte geliştirir.', steps: 'Dik gövdeyle ileri adım at, arka diz yere yaklaşana kadar inip sonraki adıma geç.', mistake: 'Ön dizin içe çökmesi.', alt: 'Bulgarian Split Squat', tpl: 'Kütüphane' },
+        { id: 58, tr: 'Hip Thrust (Kalça İtiş)', en: 'Barbell / Machine Hip Thrust', cat: 'Üst Bacak', equip: 'Bench + Bar / Makine', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Arka zincir ve kalça gücünü bel zorlaması olmadan artırır.', steps: 'Kürek kemikleri benchte, kalçayı yukarı itip tepede 1 sn sık.', mistake: 'Beli aşırı çukurlaştırmak.', alt: 'Dumbbell RDL', tpl: 'Kütüphane' },
+        { id: 59, tr: 'Standing / Seated Calf Raise (Kalf Kaldırma)', en: 'Calf Raise', cat: 'Üst Bacak', equip: 'Kalf Makinesi / Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Alt bacak ve ayak bileği stabilitesi sağlar.', steps: 'Parmak uçlarına yükselip tepede 1 sn bekle, topukları yavaşça indir.', mistake: 'Yaylanarak hızlı tekrar yapmak.', alt: 'Tek Bacak Kalf Kaldırma', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Omuz Hareketleri
+        { id: 60, tr: 'Cable Lateral Raise (Kablo Yana Açış)', en: 'Cable Lateral Raise', cat: 'Omuz', equip: 'Kablo Makine', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Tüm hareket boyunca sabit gerilim sağlar.', steps: 'Alçak makaradan tutamacı gövde önünden omuz hizasına yana kaldır.', mistake: 'Gövdeyi yana eğerek ivme almak.', alt: 'Dumbbell Lateral Raise', tpl: 'Kütüphane' },
+        { id: 61, tr: 'Arnold Press', en: 'Arnold Dumbbell Press', cat: 'Omuz', equip: 'Dik Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Ön ve yan omuzu birlikte hedefler.', steps: 'Avuçlar sana bakarken başla, yukarı iterken bilekleri dışa döndür.', mistake: 'Sırtı geriye aşırı yaslamak.', alt: 'Seated DB Shoulder Press', tpl: 'Kütüphane' },
+        { id: 62, tr: 'Machine Shoulder Press (Makine Omuz İtiş)', en: 'Machine Shoulder Press', cat: 'Omuz', equip: 'Omuz Pres Makinesi', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Dambıl itişe göre daha stabil alternatif.', steps: 'Sırtını tam yasla, kolları kontrollü yukarı itip yavaş indir.', mistake: 'Dirsekleri tamamen kilitlemek.', alt: 'Seated DB Shoulder Press', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Biceps Hareketleri
+        { id: 63, tr: 'Incline Dumbbell Curl (Eğimli Sehpa Curl)', en: 'Incline Dumbbell Curl', cat: 'Biceps', equip: 'Eğimli Bench + Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Bicepsin uzun başını esneterek çalıştırır.', steps: 'Eğimli sehpada sırtını yaslayıp dirsekler gerideyken kontrollü kaldır.', mistake: 'Dirsekleri öne savurmak.', alt: 'Seated DB Curl', tpl: 'Kütüphane' },
+        { id: 64, tr: 'EZ-Bar Curl (Z-Bar Curl)', en: 'EZ-Bar Curl', cat: 'Biceps', equip: 'Z-Bar', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Bilekler için daha konforlu tutuş açısı sunar.', steps: 'Dirsekleri gövde yanında sabit tutup barı kontrollü kaldır ve indir.', mistake: 'Belden geriye sallanmak.', alt: 'Cable Curl', tpl: 'Kütüphane' },
+        { id: 65, tr: 'Preacher Curl (Scott Sehpası)', en: 'Preacher Curl', cat: 'Biceps', equip: 'Scott Sehpası + Bar / Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Gövdeden ivme almayı engeller.', steps: 'Üst kolları pede tam yerleştirip ağırlığı kontrollü kaldır ve indir.', mistake: 'En alt noktada dirsekleri sertçe bırakmak.', alt: 'Dumbbell Curl', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Triceps Hareketleri
+        { id: 66, tr: 'Skull Crusher (Alna İtiş)', en: 'EZ-Bar Skull Crusher', cat: 'Triceps', equip: 'Düz Bench + Z-Bar / Dambıl', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12', defaultMaxReps: 12, defaultNote: 'Tricepsin üç başını birden güçlü şekilde çalıştırır.', steps: 'Dirsekleri sabit tutarak ağırlığı alın hizasına kontrollü indirip yukarı it.', mistake: 'Dirsekleri aşırı yana açmak.', alt: 'Overhead DB Extension', tpl: 'Kütüphane' },
+        { id: 67, tr: 'Straight-Bar Triceps Pushdown', en: 'Straight-Bar Triceps Pushdown', cat: 'Triceps', equip: 'Kablo + Düz Bar', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Halat pushdowna göre daha yüksek ağırlıkla çalışılabilir.', steps: 'Dirsekleri gövdeye sabit tutup barı aşağı tamamen düzleştir.', mistake: 'Omuzları öne eğip yükü göğse almak.', alt: 'Triceps Rope Pushdown', tpl: 'Kütüphane' },
+        { id: 68, tr: 'Single-Arm Cable Pushdown (Tek Kol)', en: 'Single-Arm Cable Pushdown', cat: 'Triceps', equip: 'Kablo + Tekli Tutamaç', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'Sağ-sol kol dengesizliğini gidermeye yardımcı olur.', steps: 'Dirseği gövde yanında sabitleyip tek kolu kontrollü aşağı it.', mistake: 'Gövdeyi yana döndürmek.', alt: 'Triceps Rope Pushdown', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Karın / Core Hareketleri
+        { id: 46, tr: 'Reverse Crunch (Ters Mekik)', en: 'Reverse Crunch', cat: 'Karın / Core', equip: 'Mat / Vücut Ağırlığı', defaultKind: 'weight', defaultSets: 3, defaultTarget: '12–15', defaultMaxReps: 15, defaultNote: 'İvme almadan sadece kalçayı yerden birkaç cm kaldır.', steps: 'Sırtüstü yat, dizleri 90° bükülü tut ve kalçayı göğse doğru yuvarlayıp yavaşça indir.', mistake: 'Bacakları sallayarak momentum kullanmak.', alt: 'Hanging / Lying Leg Raise', tpl: 'Kütüphane' },
+        { id: 69, tr: 'Side Plank (Yan Plank)', en: 'Side Plank', cat: 'Karın / Core', equip: 'Mat / Vücut Ağırlığı', defaultKind: 'plank', defaultSets: 3, defaultTarget: '30–40 sn', defaultMaxSec: 40, defaultNote: 'Yan karın (oblik) ve bel stabilitesini güçlendirir.', steps: 'Ön kol üzerinde gövdeyi düz çizgide tutarak her iki taraf için eşit bekle.', mistake: 'Kalçayı yere doğru düşürmek.', alt: 'Russian Twist', tpl: 'Kütüphane' },
+        { id: 70, tr: 'Ab Wheel Rollout (Karın Tekerleği)', en: 'Ab Wheel Rollout', cat: 'Karın / Core', equip: 'Karın Tekerleği + Mat', defaultKind: 'weight', defaultSets: 3, defaultTarget: '8–12', defaultMaxReps: 12, defaultNote: 'Core stabilitesini zorlayan ileri seviye hareket.', steps: 'Dizler yerde, karnı sıkarak tekerleği kontrollü ileri uzatıp geri çek.', mistake: 'Beli aşağı çukurlaştırmak.', alt: 'Plank', tpl: 'Kütüphane' },
+        { id: 71, tr: 'Russian Twist (Ağırlıklı Gövde Dönüşü)', en: 'Russian Twist', cat: 'Karın / Core', equip: 'Mat + Dambıl / Plaka', defaultKind: 'weight', defaultSets: 3, defaultTarget: '16–20 (toplam)', defaultMaxReps: 20, defaultNote: 'Yan karın kaslarını dinamik çalıştırır.', steps: 'Gövde hafif geride, sırt düz halde ağırlığı kontrollü sağa ve sola döndür.', mistake: 'Sadece kolları sallayıp gövdeyi sabit bırakmak.', alt: 'Side Plank', tpl: 'Kütüphane' },
+        { id: 72, tr: 'Pallof Press (Kablo Anti-Rotasyon)', en: 'Cable Pallof Press', cat: 'Karın / Core', equip: 'Kablo Makine', defaultKind: 'weight', defaultSets: 3, defaultTarget: '10–12 (her yön)', defaultMaxReps: 12, defaultNote: 'Gövdenin dönme direncini ve bel sağlığını artırır.', steps: 'Kabloya yan durup tutamacı göğüs hizasında öne uzat ve dönmeden geri çek.', mistake: 'Kalçanın veya gövdenin kablo yönüne dönmesi.', alt: 'Side Plank', tpl: 'Kütüphane' },
+
+        // Yeni Eklenen Havuz Aktiviteleri
+        { id: 73, tr: 'Kickboard (Tahta ile Ayak Vuruşu)', en: 'Kickboard Drill', cat: 'Havuz', equip: 'Yüzme Tahtası', defaultKind: 'pool', defaultSets: 0, defaultTarget: '10–15 dk', defaultNote: 'Omuzları dinlendirip bacak ve nabız çalıştırır.', steps: 'Tahtayı önde tutup kalçadan gelen ritmik ayak vuruşlarıyla ilerle.', mistake: 'Dizleri aşırı büküp pedallar gibi çırpmak.', alt: 'Sırtüstü Yüzme', tpl: 'Kütüphane' },
+        { id: 74, tr: 'Sırtüstü Yüzme (Backstroke)', en: 'Backstroke Swimming', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '15–20 dk', defaultNote: 'Göğüs ve omuz ağırlıklı günler sonrası duruşu açar.', steps: 'Kalçayı su yüzeyinde sabit tutup düzenli kulaçlarla sırtüstü yüz.', mistake: 'Çeneyi göğse yapıştırıp kalçayı batırmak.', alt: 'Hafif Serbest Yüzme', tpl: 'Kütüphane' },
+        { id: 75, tr: 'Kurbağalama Yüzme (Breaststroke)', en: 'Breaststroke Swimming', cat: 'Havuz', equip: 'Yüzme Havuzu', defaultKind: 'pool', defaultSets: 0, defaultTarget: '15–25 dk', defaultNote: 'Farklı tempo ve rahat nefes ritmi isteyen günler için idealdir.', steps: 'Kulaç, nefes ve bacak açma-kapama ritmini akıcı ve yumuşak uygula.', mistake: 'Başını sürekli su dışında tutup boynu kasmak.', alt: 'Sırtüstü Yüzme', tpl: 'Kütüphane' }
       ];
 
       const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
